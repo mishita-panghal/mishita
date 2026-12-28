@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 526" width="840" height="526">
+  <rect width="840" height="526" fill="#ffffff"/>
+
+  <!-- Potted green nursery plant with amber fish pot (cut-paper style) -->
+  <g transform="translate(86, 118)">
+    <path d="M98 228c-36 14-48 76-26 98h74c24-22 10-84-26-98z" fill="#e9941f" stroke="#2b2620" stroke-width="2.5"/>
+    <path d="M98 278c10-6 18 0 24 0-6 6-14 6-24 0zM112 294c8-4 14 0 18 0-4 4-10 4-18 0z" fill="none" stroke="#ffffff" stroke-width="1.8"/>
+    <path d="M108 230c-4-48-16-94-4-142M112 190c-28-14-48-16-68-8M110 156c26-18 48-20 68-10M106 122c-24-24-40-26-58-16" fill="none" stroke="#2e8c2e" stroke-width="5" stroke-linecap="round"/>
+    <path d="M104 70c-16-24 22-48 34-16 8 22-22 36-34 16z" fill="#2e8c2e"/>
+    <path d="M36 182c-22-16 8-48 34-26 16 14-12 42-34 26z" fill="#2e8c2e"/>
+    <path d="M168 148c16-24 50 4 28 28-16 18-42-8-28-28z" fill="#2e8c2e"/>
+    <path d="M36 106c-18-18 14-46 34-22 12 14-16 40-34 22z" fill="#2e8c2e"/>
+    <path d="M116 74l-6 12m0-12l6 12M54 168l-8 8m0-8l8 8M178 148l-8 10m0-10l8 10" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Crimson framed artwork above the table -->
+  <g transform="translate(264, 52)">
+    <rect x="0" y="0" width="98" height="106" rx="4" fill="#db1b1b" transform="rotate(-2)"/>
+    <rect x="20" y="20" width="58" height="66" fill="#ffffff" transform="rotate(-2)"/>
+    <path d="M49 34l5 12 13 4-13 5-5 12-5-12-13-5 13-4z" fill="#f0b949"/>
+  </g>
+
+  <!-- Wooden nursery play table -->
+  <g transform="translate(284, 198)">
+    <path d="M0 4h288l-12 28H12z" fill="#7d5633"/>
+    <rect x="14" y="32" width="18" height="218" fill="#7d5633"/>
+    <rect x="256" y="32" width="18" height="218" fill="#7d5633"/>
+    <rect x="32" y="32" width="224" height="58" fill="#8b623d"/>
+    <rect x="44" y="42" width="92" height="36" fill="#d9cab9"/>
+    <rect x="152" y="42" width="92" height="36" fill="#d9cab9"/>
+    <circle cx="90" cy="60" r="5" fill="#7d5633"/>
+    <circle cx="198" cy="60" r="5" fill="#7d5633"/>
+    <rect x="116" y="96" width="56" height="14" rx="2" fill="#d9cab9"/>
+  </g>
+
+  <!-- Bubblegum pink wooden stool -->
+  <g transform="translate(418, 336)">
+    <path d="M4 4h112l-6 26H10z" fill="#e45faa"/>
+    <path d="M18 30L4 110h16l16-80zM54 30l-2 80h16l2-80zM90 30l18 80h16l-18-80z" fill="#e45faa"/>
+    <path d="M16 16h88" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="4 6"/>
+  </g>
+
+  <!-- Cobalt blue articulated desk lamp -->
+  <g transform="translate(506, 56)">
+    <path d="M74 28l86 154-24 176h18l24-178-88-160z" fill="#287dc6"/>
+    <path d="M36 20h58l14 68H22z" fill="#287dc6" transform="rotate(-12 52 54)"/>
+    <path d="M30 82h46" stroke="#f0b949" stroke-width="4" stroke-linecap="round"/>
+    <rect x="108" y="346" width="76" height="28" rx="4" fill="#287dc6"/>
+  </g>
+
+  <!-- Golden clock pointing to 1 -->
+  <g transform="translate(652, 86)">
+    <circle cx="38" cy="38" r="36" fill="#f0b949"/>
+    <path d="M38 38V20M38 38l14-8" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+    <text x="38" y="62" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="700" fill="#ffffff">1</text>
+  </g>
+</svg>

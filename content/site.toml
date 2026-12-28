@@ -1,0 +1,227 @@
+# Editable keepsake configuration for Mishita's 1st Birthday website.
+# Replace placeholder text and drop real photos into `assets/photos/` (use dash-separated filenames).
+
+[site]
+title = "mishita — first year studio"
+subtitle = "365 days of giggles, firsts & little wonders"
+description = "A handmade first-birthday keepsake celebrating Mishita Panghal Chaudhary's magical first year."
+footer_note = "Crafted with love in Rust for Mishita's 1st Birthday."
+
+[privacy]
+# Keeps search engines from indexing the site by emitting <meta name="robots" content="noindex, nofollow">,
+# robots.txt (Disallow: /), and X-Robots-Tag headers.
+noindex = true
+
+[baby]
+full_name = "Mishita Panghal Chaudhary"
+nickname = "mishita"
+birthday_badge = "turning one"
+hero_greeting = "hi, im mishita. welcome to my first year."
+# ISO date used to compute her celebratory age/days badge (placeholder; replace with actual birth date)
+birth_date_iso = "2025-12-28"
+birth_date_display = "December 28, 2025"
+name_meaning = "Sweet, gentle, and radiant — bringing endless light and laughter to our home."
+story_intro = "From your tiniest yawn on day one to your brave steps at one year old, every single day with you has felt like a page in our favorite picture book. Here is a little studio pinboard of your first trip around the sun."
+hero_image = "assets/photos/hero-mishita.svg"
+hero_image_alt = "Paper-cut studio nursery illustration with a wooden table, green plant, pink stool, blue lamp, and yellow clock celebrating Mishita turning one"
+portrait_image = "assets/photos/portrait-mishita.svg"
+portrait_image_alt = "Taped black-and-white style keepsake portrait illustration of Mishita smiling"
+
+[[birth_stats]]
+label = "Arrived"
+value = "Winter Morning"
+detail = "Edit exact date & time in content/site.toml"
+
+[[birth_stats]]
+label = "Birth Weight"
+value = "3.2 kg"
+detail = "Tiny bundle of joy (placeholder)"
+
+[[birth_stats]]
+label = "Birth Length"
+value = "50 cm"
+detail = "Stretching toward the stars (placeholder)"
+
+[[birth_stats]]
+label = "First Year"
+value = "365 Days"
+detail = "Countless cuddles, songs & smiles"
+
+[[favorites]]
+category = "giggle bug"
+item = "Twinkle, Twinkle & Clap-Along Rhymes"
+note = "Lights up with a big grin at the very first note."
+
+[[favorites]]
+category = "banana fan"
+item = "Mashed Banana & Sweet Mango"
+note = "Guaranteed happy kicks in the high chair."
+
+[[favorites]]
+category = "tiny explorer"
+item = "Wooden Stacking Rings & Soft Bunny"
+note = "Always ready to stack, knock down, and crawl after."
+
+[[favorites]]
+category = "clap champ"
+item = "The Happy Wave & Tip-Toe Bounce"
+note = "Greets everyone in the room like an old friend."
+
+[[milestones]]
+month = 1
+quarter = 1
+title = "Hello, World!"
+date_label = "Month 1"
+highlight = "Cozy cuddles, sleepy stretches, and studying every new voice in the room."
+badge = "First Cuddles"
+
+[[milestones]]
+month = 2
+quarter = 1
+title = "First Social Smile"
+date_label = "Month 2"
+highlight = "A bright, unmistakable morning smile that melted everyone's hearts."
+badge = "Pure Sunshine"
+
+[[milestones]]
+month = 3
+quarter = 1
+title = "Tummy-Time Champ"
+date_label = "Month 3"
+highlight = "Lifted her head high to peek around and discovered both tiny hands."
+badge = "Strong & Curious"
+
+[[milestones]]
+month = 4
+quarter = 2
+title = "Belly Laughs"
+date_label = "Month 4"
+highlight = "Real out-loud giggles during peekaboo games and gentle tickles."
+badge = "First Giggle"
+
+[[milestones]]
+month = 5
+quarter = 2
+title = "Rolling Explorer"
+date_label = "Month 5"
+highlight = "Mastered rolling across the playmat to reach bright toys just out of reach."
+badge = "On the Move"
+
+[[milestones]]
+month = 6
+quarter = 2
+title = "Half-Birthday & First Bites"
+date_label = "Month 6"
+highlight = "Sat upright with cushions, celebrated six months, and tried her first purees."
+badge = "Half-Year Cheer"
+
+[[milestones]]
+month = 7
+quarter = 3
+title = "First Tiny Tooth"
+date_label = "Month 7"
+highlight = "A pearly little bottom tooth peeked through alongside curious babbling."
+badge = "Tiny Pearl"
+
+[[milestones]]
+month = 8
+quarter = 3
+title = "Crawling Adventures"
+date_label = "Month 8"
+highlight = "Zooming around the living room on hands and knees with nonstop determination."
+badge = "Speedy Crawler"
+
+[[milestones]]
+month = 9
+quarter = 3
+title = "Clapping & Waving"
+date_label = "Month 9"
+highlight = "Learned to clap after songs and wave bye-bye with both hands."
+badge = "Little Performer"
+
+[[milestones]]
+month = 10
+quarter = 4
+title = "Pulling Up to Stand"
+date_label = "Month 10"
+highlight = "Pulled up along the sofa and cruised carefully from corner to corner."
+badge = "Standing Tall"
+
+[[milestones]]
+month = 11
+quarter = 4
+title = "First Sweet Words"
+date_label = "Month 11"
+highlight = "Clear 'Mama', 'Dada', and enthusiastic pointing at birds and lights."
+badge = "Chatterbox"
+
+[[milestones]]
+month = 12
+quarter = 4
+title = "Wobbly First Steps"
+date_label = "Month 12"
+highlight = "Took brave independent steps and celebrated one whole wonderful year."
+badge = "1st Birthday"
+
+[[gallery]]
+title = "Sweetest Smile"
+category = "Milestones"
+caption = "Morning sunshine, rosy cheeks, and the grin that starts every day."
+date_label = "Month 2"
+image = "assets/photos/gallery-first-smile.svg"
+alt = "Cut-paper collage illustration of a smiling golden sun for Month 2"
+
+[[gallery]]
+title = "Playmat Explorer"
+category = "Playtime"
+caption = "Reaching for bright rings and discovering every texture on the mat."
+date_label = "Month 5"
+image = "assets/photos/gallery-tummy-time.svg"
+alt = "Cut-paper collage illustration of colorful stacking rings for Month 5"
+
+[[gallery]]
+title = "First Tastes"
+category = "Favorites"
+caption = "Tiny spoonfuls, happy kicks, and plenty of adorable messes."
+date_label = "Month 6"
+image = "assets/photos/gallery-first-bite.svg"
+alt = "Cut-paper collage illustration of a little bowl, spoon, and mango slice for Month 6"
+
+[[gallery]]
+title = "Tiny Explorer"
+category = "Milestones"
+caption = "Nowhere is too far when a shiny storybook waits on the rug."
+date_label = "Month 8"
+image = "assets/photos/gallery-tiny-explorer.svg"
+alt = "Cut-paper collage illustration of an open picture book with colorful dots for Month 8"
+
+[[gallery]]
+title = "Songs & Claps"
+category = "Playtime"
+caption = "Bouncing along to every lullaby and clapping at the chorus."
+date_label = "Month 9"
+image = "assets/photos/gallery-music-giggles.svg"
+alt = "Cut-paper collage illustration of red musical notes and stars for Month 9"
+
+[[gallery]]
+title = "Turning One"
+category = "Birthday"
+caption = "One candle, big hugs, and our brightest celebration yet."
+date_label = "Month 12"
+image = "assets/photos/gallery-first-birthday.svg"
+alt = "Cut-paper collage illustration of a birthday cake with one glowing candle for Month 12"
+
+[[wishes]]
+author = "Mom & Dad"
+relation = "Parents"
+message = "Happy 1st birthday, little Mishita! Thank you for filling our home with laughter, wonder, and so much love every single day."
+
+[[wishes]]
+author = "Dadi & Dada"
+relation = "Paternal Grandparents"
+message = "May your curiosity stay bright, your steps stay brave, and your smile keep blessing our whole family."
+
+[[wishes]]
+author = "Nani & Nana"
+relation = "Maternal Grandparents"
+message = "Wishing our dearest granddaughter a lifetime of health, joy, storybooks, and gentle adventures."
