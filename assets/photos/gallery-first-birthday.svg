@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
+  <rect width="480" height="360" rx="24" fill="#fdf1ea"/>
+  <rect x="232" y="96" width="16" height="52" rx="6" fill="#f6cf78"/>
+  <path d="M240 64c12 12 12 26 0 32-12-6-12-20 0-32z" fill="#e9843d"/>
+  <rect x="160" y="148" width="160" height="56" rx="14" fill="#f3b6b0"/>
+  <rect x="136" y="200" width="208" height="64" rx="16" fill="#a83b56"/>
+  <path d="M160 172c20 14 40 0 60 0s40 14 60 0 24 10 40 0" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+  <text x="240" y="324" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#7a2137">Month 12 · Happy 1st Birthday</text>
+</svg>
