@@ -37,12 +37,15 @@ pub struct BabyProfile {
     pub full_name: String,
     pub nickname: String,
     pub birthday_badge: String,
+    pub hero_greeting: String,
     pub birth_date_iso: String,
     pub birth_date_display: String,
     pub name_meaning: String,
     pub story_intro: String,
     pub hero_image: String,
     pub hero_image_alt: String,
+    pub portrait_image: String,
+    pub portrait_image_alt: String,
 }
 
 /// Key-value birth or first-year summary card.
@@ -104,9 +107,15 @@ impl SiteConfig {
         check_non_empty(&self.site.title, "site.title", &mut errors);
         check_non_empty(&self.baby.full_name, "baby.full_name", &mut errors);
         check_non_empty(&self.baby.nickname, "baby.nickname", &mut errors);
+        check_non_empty(&self.baby.hero_greeting, "baby.hero_greeting", &mut errors);
         check_non_empty(
             &self.baby.hero_image_alt,
             "baby.hero_image_alt",
+            &mut errors,
+        );
+        check_non_empty(
+            &self.baby.portrait_image_alt,
+            "baby.portrait_image_alt",
             &mut errors,
         );
 
@@ -120,6 +129,12 @@ impl SiteConfig {
         check_asset_path(
             &self.baby.hero_image,
             "baby.hero_image",
+            project_root,
+            &mut errors,
+        );
+        check_asset_path(
+            &self.baby.portrait_image,
+            "baby.portrait_image",
             project_root,
             &mut errors,
         );

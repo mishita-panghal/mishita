@@ -101,14 +101,21 @@ mod tests {
         let headers = fs::read_to_string(dist.join("_headers")).expect("_headers");
 
         assert!(index_html.contains("Mishita Panghal Chaudhary"));
+        assert!(index_html.contains("hi, im mishita. welcome to my first year."));
         assert!(index_html.contains(r#"name="robots" content="noindex, nofollow""#));
         assert!(index_html.contains("<dialog"));
         assert!(index_html.contains(r#"closedby="any""#));
-        assert!(not_found_html.contains("Back to Birthday Home"));
+        assert!(index_html.contains("watering-can-btn"));
+        assert!(not_found_html.contains("back to studio home"));
         assert!(robots_txt.contains("Disallow: /"));
         assert!(headers.contains("X-Robots-Tag: noindex, nofollow"));
         assert!(dist.join("assets/styles.css").is_file());
         assert!(dist.join("assets/app.js").is_file());
+        assert!(
+            dist.join("assets/fonts/pixelify-sans-latin-400-normal.woff2")
+                .is_file()
+        );
         assert!(dist.join(&site.baby.hero_image).is_file());
+        assert!(dist.join(&site.baby.portrait_image).is_file());
     }
 }

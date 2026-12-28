@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
-  <rect width="480" height="360" rx="24" fill="#f2f6fd"/>
-  <circle cx="176" cy="214" r="24" fill="#a83b56"/>
-  <circle cx="276" cy="196" r="24" fill="#a83b56"/>
-  <path d="M196 214V112l100-18v102" fill="none" stroke="#a83b56" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M350 116l7 16 17 6-17 6-7 16-6-16-17-6 17-6z" fill="#e9a93d"/>
-  <path d="M116 132l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#7bb393"/>
-  <text x="240" y="324" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#2d1e1f">Month 9 · Songs &amp; Claps</text>
+  <rect width="480" height="360" fill="#f5f8fc"/>
+  <circle cx="176" cy="224" r="24" fill="#db1b1b"/>
+  <circle cx="278" cy="206" r="24" fill="#db1b1b"/>
+  <path d="M196 224V116l102-18v108" fill="none" stroke="#db1b1b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M356 116l7 16 17 6-17 6-7 16-6-16-17-6 17-6z" fill="#f0b949"/>
+  <path d="M114 134l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#2e8c2e"/>
 </svg>

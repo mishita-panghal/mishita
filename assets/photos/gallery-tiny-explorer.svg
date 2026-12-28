@@ -1,9 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360">
-  <rect width="480" height="360" rx="24" fill="#fff7ee"/>
-  <rect x="132" y="102" width="216" height="154" rx="16" fill="#ffffff" stroke="#eed7c8" stroke-width="6"/>
-  <line x1="240" y1="104" x2="240" y2="254" stroke="#eed7c8" stroke-width="4"/>
-  <path d="M168 152h46M168 178h40M266 152h48M266 178h36" stroke="#a83b56" stroke-width="6" stroke-linecap="round"/>
-  <circle cx="190" cy="212" r="14" fill="#f6cf78"/>
-  <circle cx="292" cy="214" r="14" fill="#7bb393"/>
-  <text x="240" y="324" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#5d4749">Month 8 · Tiny Explorer</text>
+  <rect width="480" height="360" fill="#faf7f4"/>
+  <rect x="122" y="96" width="236" height="172" rx="10" fill="#ffffff" stroke="#2b2620" stroke-width="4"/>
+  <line x1="240" y1="96" x2="240" y2="268" stroke="#2b2620" stroke-width="3"/>
+  <path d="M158 148h52M158 176h44M270 148h54M270 176h40" stroke="#287dc6" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="186" cy="216" r="16" fill="#e45faa"/>
+  <circle cx="296" cy="216" r="16" fill="#2e8c2e"/>
 </svg>

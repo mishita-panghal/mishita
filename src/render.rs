@@ -4,6 +4,11 @@ use maud::{DOCTYPE, Html, html};
 
 use crate::model::SiteConfig;
 
+const CARD_TILTS: [&str; 6] = [
+    "-0.85deg", "1.05deg", "-0.55deg", "0.9deg", "-1.1deg", "0.7deg",
+];
+const TAG_ACCENTS: [&str; 4] = ["pink", "gold", "green", "blue"];
+
 /// Renders the main keepsake page (`index.html`).
 pub fn render_index(site: &SiteConfig) -> String {
     let categories: BTreeSet<&str> = site.gallery.iter().map(|g| g.category.as_str()).collect();
@@ -15,174 +20,100 @@ pub fn render_index(site: &SiteConfig) -> String {
             body {
                 a href="#main-content" class="skip-link visually-hidden" { "Skip to content" }
 
-                header class="site-header" {
-                    div class="container header-inner" {
-                        a href="#top" class="brand" {
-                            (decorative_sparkle_svg())
-                            span class="brand-name" { (site.baby.nickname) }
-                            span class="brand-tag" { (site.baby.birthday_badge) }
+                header class="studio-chrome" {
+                    div class="chrome-inner" {
+                        a href="#top" class="studio-home-link" aria-label=(format!("{} home", site.baby.nickname)) {
+                            (sketch_house_svg())
                         }
-                        nav aria-label="Primary" class="site-nav" {
-                            ul role="list" class="nav-list" {
-                                li { a href="#story" { "Story" } }
-                                li { a href="#milestones" { "12 Months" } }
-                                li { a href="#gallery" { "Gallery" } }
-                                li { a href="#wishes" { "Wishes" } }
+                        nav aria-label="Primary" class="studio-nav" {
+                            ul role="list" class="studio-nav-list" {
+                                li {
+                                    a href="#gallery" class="nav-scribble nav-scribble-underline" {
+                                        "gallery"
+                                        (scribble_underline_svg())
+                                    }
+                                }
+                                li {
+                                    a href="#story" class="nav-scribble nav-scribble-oval" {
+                                        "story"
+                                        (scribble_oval_svg())
+                                    }
+                                }
+                                li {
+                                    a href="#milestones" class="nav-scribble nav-scribble-swoosh" {
+                                        "12 months"
+                                        (scribble_swoosh_svg())
+                                    }
+                                }
+                                li {
+                                    a href="#wishes" class="nav-scribble nav-scribble-underline" {
+                                        "wishes"
+                                        (scribble_underline_svg())
+                                    }
+                                }
                             }
                         }
                     }
                 }
 
                 main id="top" {
-                    section class="hero" aria-labelledby="main-content" {
-                        (decorative_bunting_svg())
-                        div class="container hero-grid" {
-                            div class="hero-copy" {
-                                p class="eyebrow" {
-                                    (site.baby.birthday_badge)
-                                    " · "
-                                    span id="age-counter" data-birth-date=(site.baby.birth_date_iso) {
-                                        (site.baby.birth_date_display)
-                                    }
-                                }
-                                h1 id="main-content" tabindex="-1" {
-                                    (site.baby.full_name)
-                                }
-                                p class="hero-subtitle" { (site.site.subtitle) }
-                                p class="hero-intro" { (site.baby.story_intro) }
-                                div class="hero-actions" {
-                                    button
-                                        type="button"
-                                        id="celebrate-btn"
-                                        class="btn btn-primary"
-                                    {
-                                        "Celebrate Turning One"
-                                    }
-                                    a href="#milestones" class="btn btn-secondary" {
-                                        "Explore 12 Months"
-                                    }
-                                }
-                                p id="celebrate-status" class="celebrate-note" aria-live="polite" {}
-                            }
-                            figure class="hero-frame" {
+                    /* 1. White Studio Hero (#home equivalent) */
+                    section class="band band-white hero-band" aria-labelledby="main-content" {
+                        div class="studio-container hero-stage" {
+                            figure class="hero-collage" {
                                 img
                                     src=(format!("/{}", site.baby.hero_image))
                                     alt=(site.baby.hero_image_alt)
-                                    width="640"
-                                    height="640"
+                                    width="840"
+                                    height="526"
                                     fetchpriority="high";
-                                figcaption {
-                                    "One bright year of "
-                                    (site.baby.nickname)
+                            }
+                            h1 id="main-content" tabindex="-1" class="hero-greeting" {
+                                (site.baby.hero_greeting)
+                            }
+                            p class="hero-meta" {
+                                span { (site.baby.full_name) }
+                                " · "
+                                span id="age-counter" data-birth-date=(site.baby.birth_date_iso) {
+                                    (site.baby.birth_date_display)
                                 }
+                                " · "
+                                button type="button" id="celebrate-btn" class="inline-celebrate-btn" {
+                                    "send birthday confetti"
+                                }
+                            }
+                            p id="celebrate-status" class="celebrate-status" aria-live="polite" {}
+
+                            a href="#gallery" class="scroll-cue" aria-label="Scroll to keepsake pinboard" {
+                                (scroll_chevrons_svg())
                             }
                         }
                     }
 
-                    section id="story" class="section section-tinted" aria-labelledby="story-heading" {
-                        div class="container" {
-                            div class="section-header" {
-                                h2 id="story-heading" { "Her First-Year Snapshot" }
-                                p class="section-lead" {
-                                    strong { (site.baby.nickname) ": " }
-                                    (site.baby.name_meaning)
-                                }
-                            }
-
-                            ul role="list" class="stats-grid" {
-                                @for stat in &site.birth_stats {
-                                    li class="stat-card" {
-                                        span class="stat-label" { (stat.label) }
-                                        strong class="stat-value" { (stat.value) }
-                                        span class="stat-detail" { (stat.detail) }
+                    /* 2. Cream Pinboard Keepsake Gallery (#projects equivalent) */
+                    section id="gallery" class="band band-cream pinboard-band" aria-labelledby="gallery-heading" {
+                        div class="studio-container" {
+                            div class="section-head-row" {
+                                h2 id="gallery-heading" class="pixel-heading" { "keepsake pinboard" }
+                                div class="filter-bar" role="group" aria-label="Filter gallery by category" {
+                                    button type="button" class="pixel-chip is-active" data-gallery-filter="all" aria-pressed="true" {
+                                        "all"
                                     }
-                                }
-                            }
-
-                            h3 class="subsection-heading" { "First-Year Favorites" }
-                            ul role="list" class="favorites-grid" {
-                                @for fav in &site.favorites {
-                                    li class="favorite-card" {
-                                        span class="pill" { (fav.category) }
-                                        h4 class="card-title" { (fav.item) }
-                                        p class="card-text" { (fav.note) }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    section id="milestones" class="section" aria-labelledby="milestones-heading" {
-                        div class="container" {
-                            div class="section-header" {
-                                h2 id="milestones-heading" { "Month-by-Month Milestones" }
-                                p class="section-lead" {
-                                    "Twelve little chapters from sleepy newborn days to her first birthday steps."
-                                }
-                            }
-
-                            div class="filter-bar" role="group" aria-label="Filter milestones by quarter" {
-                                button type="button" class="filter-chip is-active" data-milestone-filter="all" aria-pressed="true" {
-                                    "All 12 Months"
-                                }
-                                button type="button" class="filter-chip" data-milestone-filter="1" aria-pressed="false" {
-                                    "Months 1–3"
-                                }
-                                button type="button" class="filter-chip" data-milestone-filter="2" aria-pressed="false" {
-                                    "Months 4–6"
-                                }
-                                button type="button" class="filter-chip" data-milestone-filter="3" aria-pressed="false" {
-                                    "Months 7–9"
-                                }
-                                button type="button" class="filter-chip" data-milestone-filter="4" aria-pressed="false" {
-                                    "Months 10–12"
-                                }
-                            }
-
-                            ol role="list" class="timeline-grid" id="milestone-list" {
-                                @for milestone in &site.milestones {
-                                    li class="milestone-card" data-quarter=(milestone.quarter) {
-                                        div class="milestone-top" {
-                                            span class="month-number" { (format!("M{:02}", milestone.month)) }
-                                            span class="pill pill-warm" { (milestone.badge) }
+                                    @for cat in &categories {
+                                        button type="button" class="pixel-chip" data-gallery-filter=(cat) aria-pressed="false" {
+                                            (cat.to_lowercase())
                                         }
-                                        h3 class="card-title" { (milestone.title) }
-                                        p class="milestone-date" { (milestone.date_label) }
-                                        p class="card-text" { (milestone.highlight) }
-                                    }
-                                }
-                            }
-                        }
-                    }
-
-                    section id="gallery" class="section section-tinted" aria-labelledby="gallery-heading" {
-                        div class="container" {
-                            div class="section-header" {
-                                h2 id="gallery-heading" { "Keepsake Gallery" }
-                                p class="section-lead" {
-                                    "Illustrated keepsake placeholders are ready now—swap in real photos anytime in "
-                                    code { "assets/photos/" }
-                                    "."
-                                }
-                            }
-
-                            div class="filter-bar" role="group" aria-label="Filter gallery by category" {
-                                button type="button" class="filter-chip is-active" data-gallery-filter="all" aria-pressed="true" {
-                                    "All Keepsakes"
-                                }
-                                @for cat in &categories {
-                                    button type="button" class="filter-chip" data-gallery-filter=(cat) aria-pressed="false" {
-                                        (cat)
                                     }
                                 }
                             }
 
-                            ul role="list" class="gallery-grid" id="gallery-list" {
+                            ul role="list" class="pinboard-grid" id="gallery-list" {
                                 @for (idx, item) in site.gallery.iter().enumerate() {
-                                    li class="gallery-card" data-category=(item.category) {
+                                    @let tilt = CARD_TILTS[idx % CARD_TILTS.len()];
+                                    li class="pinned-slot" data-category=(item.category) style=(format!("--card-tilt: {tilt};")) {
                                         button
                                             type="button"
-                                            class="gallery-trigger"
+                                            class="pinned-card"
                                             data-lightbox-index=(idx)
                                             data-src=(format!("/{}", item.image))
                                             data-alt=(item.alt)
@@ -190,39 +121,209 @@ pub fn render_index(site: &SiteConfig) -> String {
                                             data-caption=(item.caption)
                                             data-date=(item.date_label)
                                         {
-                                            img
-                                                src=(format!("/{}", item.image))
-                                                alt=(item.alt)
-                                                width="480"
-                                                height="360"
-                                                loading="lazy";
-                                            div class="gallery-meta" {
-                                                span class="pill" { (item.category) }
-                                                strong class="gallery-title" { (item.title) }
-                                                span class="gallery-date" { (item.date_label) }
+                                            span class="pushpin" aria-hidden="true" {}
+                                            span class="pinned-paper" {
+                                                img
+                                                    src=(format!("/{}", item.image))
+                                                    alt=(item.alt)
+                                                    width="480"
+                                                    height="360"
+                                                    loading="lazy";
+                                            }
+                                            span class="pinned-meta" {
+                                                span class="meta-title" { (item.title.to_uppercase()) }
+                                                span class="meta-cat" { (item.date_label.to_uppercase()) }
                                             }
                                         }
                                     }
                                 }
                             }
+
+                            div class="pinboard-footer-doodles" {
+                                (doodle_creature_svg())
+                                p class="pixel-cue-text" { "tap any pinned card · scroll for her story" }
+                                (doodle_snail_house_svg())
+                            }
                         }
                     }
 
-                    section id="wishes" class="section" aria-labelledby="wishes-heading" {
-                        div class="container" {
-                            div class="section-header" {
-                                h2 id="wishes-heading" { "Family Wishes & Blessings" }
-                                p class="section-lead" {
-                                    "Notes of love gathered for Mishita's very first birthday."
+                    /* 3. White Editorial About & Taped Polaroid (#about equivalent) */
+                    section id="story" class="band band-white about-band" aria-labelledby="story-heading" {
+                        div class="studio-container about-grid" {
+                            div class="polaroid-column" {
+                                figure class="taped-polaroid" {
+                                    span class="masking-tape" aria-hidden="true" {}
+                                    div class="polaroid-frame" {
+                                        img
+                                            src=(format!("/{}", site.baby.portrait_image))
+                                            alt=(site.baby.portrait_image_alt)
+                                            width="480"
+                                            height="540"
+                                            loading="lazy";
+                                        span id="portrait-sticker" class="portrait-sticker sticker-0" aria-hidden="true" {
+                                            (sticker_crown_svg())
+                                        }
+                                    }
+                                    figcaption class="polaroid-caption" {
+                                        (site.baby.nickname)
+                                        " · "
+                                        (site.baby.birthday_badge)
+                                    }
                                 }
                             }
-                            ul role="list" class="wishes-grid" {
+
+                            div class="editorial-column" {
+                                h2 id="story-heading" class="pixel-heading" { "about mishita" }
+                                p class="editorial-copy" { (site.baby.story_intro) }
+                                p class="editorial-copy" {
+                                    strong { (site.baby.full_name) }
+                                    " — "
+                                    (site.baby.name_meaning)
+                                }
+
+                                dl class="studio-stats" {
+                                    @for stat in &site.birth_stats {
+                                        div class="studio-stat-item" {
+                                            dt { (stat.label.to_uppercase()) }
+                                            dd {
+                                                strong { (stat.value) }
+                                                span { (stat.detail) }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                p class="editorial-lead-tag" {
+                                    "By day she's growing fast, and her favorite little titles are..."
+                                }
+
+                                div class="persona-tags" role="group" aria-label="Favorite baby personas" {
+                                    @for (idx, fav) in site.favorites.iter().enumerate() {
+                                        @let color_class = TAG_ACCENTS[idx % TAG_ACCENTS.len()];
+                                        @let pressed = if idx == 0 { "true" } else { "false" };
+                                        @let active_cls = if idx == 0 { "persona-tag is-selected" } else { "persona-tag" };
+                                        button
+                                            type="button"
+                                            class=(format!("{active_cls} tag-{color_class}"))
+                                            data-persona-index=(idx)
+                                            data-persona-item=(fav.item)
+                                            data-persona-note=(fav.note)
+                                            aria-pressed=(pressed)
+                                        {
+                                            (fav.category)
+                                        }
+                                    }
+                                }
+
+                                @if let Some(first_fav) = site.favorites.first() {
+                                    p id="persona-detail" class="persona-detail" aria-live="polite" {
+                                        strong { (first_fav.item) }
+                                        " — "
+                                        (first_fav.note)
+                                    }
+                                }
+                            }
+                        }
+
+                        div class="center-cue" {
+                            a href="#milestones" class="scroll-cue" aria-label="Scroll to 12-month milestones" {
+                                (scroll_chevrons_svg())
+                            }
+                        }
+                    }
+
+                    /* 4. Cream 12-Month Pinboard Timeline */
+                    section id="milestones" class="band band-cream pinboard-band" aria-labelledby="milestones-heading" {
+                        div class="studio-container" {
+                            div class="section-head-row" {
+                                h2 id="milestones-heading" class="pixel-heading" { "twelve little months" }
+                                div class="filter-bar" role="group" aria-label="Filter milestones by quarter" {
+                                    button type="button" class="pixel-chip is-active" data-milestone-filter="all" aria-pressed="true" {
+                                        "all 12"
+                                    }
+                                    button type="button" class="pixel-chip" data-milestone-filter="1" aria-pressed="false" {
+                                        "m1–3"
+                                    }
+                                    button type="button" class="pixel-chip" data-milestone-filter="2" aria-pressed="false" {
+                                        "m4–6"
+                                    }
+                                    button type="button" class="pixel-chip" data-milestone-filter="3" aria-pressed="false" {
+                                        "m7–9"
+                                    }
+                                    button type="button" class="pixel-chip" data-milestone-filter="4" aria-pressed="false" {
+                                        "m10–12"
+                                    }
+                                }
+                            }
+
+                            ol role="list" class="milestone-pinboard" id="milestone-list" {
+                                @for (idx, milestone) in site.milestones.iter().enumerate() {
+                                    @let tilt = CARD_TILTS[idx % CARD_TILTS.len()];
+                                    @let pin_tone = TAG_ACCENTS[(milestone.quarter as usize).saturating_sub(1) % TAG_ACCENTS.len()];
+                                    li
+                                        class="milestone-note"
+                                        data-quarter=(milestone.quarter)
+                                        style=(format!("--card-tilt: {tilt};"))
+                                    {
+                                        span class=(format!("pushpin pushpin-{pin_tone}")) aria-hidden="true" {}
+                                        div class="note-body" {
+                                            div class="note-header" {
+                                                span class="meta-title" { (format!("M{:02} · {}", milestone.month, milestone.badge.to_uppercase())) }
+                                                span class="meta-cat" { (milestone.date_label.to_uppercase()) }
+                                            }
+                                            h3 class="note-title" { (milestone.title) }
+                                            p class="note-copy" { (milestone.highlight) }
+                                        }
+                                    }
+                                }
+                            }
+
+                            div class="center-cue" {
+                                a href="#wishes" class="scroll-cue" aria-label="Scroll to birthday flower and wishes" {
+                                    (scroll_chevrons_svg())
+                                }
+                            }
+                        }
+                    }
+
+                    /* 5. White Interactive Plant + Wishes Closing (#contact equivalent) */
+                    section id="wishes" class="band band-white closing-band" aria-labelledby="wishes-heading" {
+                        div class="studio-container closing-stage" {
+                            h2 id="wishes-heading" class="pixel-heading closing-heading" {
+                                "water mishita's birthday flower!"
+                            }
+
+                            div class="plant-playground" id="plant-playground" {
+                                div class="plant-pot-wrap" id="plant-dropzone" {
+                                    div id="birthday-plant" class="birthday-plant stage-1" data-stage="1" {
+                                        (birthday_plant_svg())
+                                    }
+                                    p id="plant-stage-label" class="plant-stage-label" aria-live="polite" {
+                                        "bloom stage 1 of 4 — tap or drag the watering can"
+                                    }
+                                }
+
+                                div class="watering-area" {
+                                    (curved_arrow_svg())
+                                    button
+                                        type="button"
+                                        id="watering-can-btn"
+                                        class="watering-can-btn"
+                                        aria-describedby="plant-stage-label"
+                                    {
+                                        (watering_can_svg())
+                                        span class="pick-me-label" { "drag or tap me" }
+                                    }
+                                }
+                            }
+
+                            ul role="list" class="wishes-notes" {
                                 @for wish in &site.wishes {
-                                    li class="wish-card" {
-                                        blockquote class="wish-quote" {
+                                    li class="wish-note" {
+                                        blockquote {
                                             p { (wish.message) }
                                         }
-                                        p class="wish-author" {
+                                        p class="wish-byline" {
                                             strong { (wish.author) }
                                             " · "
                                             span { (wish.relation) }
@@ -230,16 +331,22 @@ pub fn render_index(site: &SiteConfig) -> String {
                                     }
                                 }
                             }
+
+                            p class="closing-blurb" { (site.site.footer_note) }
+
+                            nav aria-label="Quick sections" class="color-links" {
+                                a href="#top" class="color-link link-green" { "home" }
+                                a href="#gallery" class="color-link link-pink" { "gallery" }
+                                a href="#story" class="color-link link-blue" { "story" }
+                                a href="#milestones" class="color-link link-red" { "12 months" }
+                            }
                         }
                     }
                 }
 
-                footer class="site-footer" {
-                    div class="container footer-inner" {
-                        p { (site.site.footer_note) }
-                        p class="footer-sub" {
-                            "Built with Rust + Maud · Hosted on Cloudflare Workers Static Assets"
-                        }
+                footer class="studio-footer" {
+                    div class="studio-container" {
+                        p { "built with rust + maud · cloudflare workers static assets" }
                     }
                 }
 
@@ -250,14 +357,15 @@ pub fn render_index(site: &SiteConfig) -> String {
                     aria-labelledby="lightbox-title"
                 {
                     div class="lightbox-surface" {
+                        span class="masking-tape lightbox-tape" aria-hidden="true" {}
                         div class="lightbox-header" {
                             div {
-                                p id="lightbox-date" class="lightbox-date" {}
+                                p id="lightbox-date" class="meta-cat" {}
                                 h1 id="lightbox-title" class="lightbox-title" { "Keepsake Preview" }
                             }
                             form method="dialog" {
-                                button type="submit" class="btn btn-close" autofocus {
-                                    "Close"
+                                button type="submit" class="pixel-chip" autofocus {
+                                    "close"
                                 }
                             }
                         }
@@ -266,11 +374,11 @@ pub fn render_index(site: &SiteConfig) -> String {
                             figcaption id="lightbox-caption" class="lightbox-caption" {}
                         }
                         div class="lightbox-controls" {
-                            button type="button" id="lightbox-prev" class="btn btn-secondary" {
-                                "Previous"
+                            button type="button" id="lightbox-prev" class="pixel-chip" {
+                                "previous"
                             }
-                            button type="button" id="lightbox-next" class="btn btn-secondary" {
-                                "Next"
+                            button type="button" id="lightbox-next" class="pixel-chip" {
+                                "next"
                             }
                         }
                     }
@@ -285,23 +393,24 @@ pub fn render_index(site: &SiteConfig) -> String {
     markup.into_string()
 }
 
-/// Renders a friendly `404.html` page for Cloudflare Workers Static Assets (`404-page` mode).
+/// Renders a friendly `404.html` page matching the studio style.
 pub fn render_not_found(site: &SiteConfig) -> String {
-    let page_title = format!("Page Not Found | {}", site.baby.nickname);
+    let page_title = format!("not found | {}", site.baby.nickname);
     let markup = html! {
         (DOCTYPE)
         html lang="en" {
             (render_head(&page_title, site))
             body class="not-found-body" {
                 main class="not-found-card" {
-                    (decorative_sparkle_svg())
-                    h1 { "Oops—this keepsake page wandered off!" }
-                    p {
-                        "We couldn't find that memory page, but "
-                        (site.baby.nickname)
-                        "'s 1st birthday storybook is right back home."
+                    span class="pushpin" aria-hidden="true" {}
+                    (sketch_house_svg())
+                    h1 class="pixel-heading" { "oops — this pinboard note wandered off!" }
+                    p class="editorial-copy" {
+                        "We couldn't find that page, but "
+                        (site.baby.full_name)
+                        "'s first-year studio is right back home."
                     }
-                    a href="/" class="btn btn-primary" { "Back to Birthday Home" }
+                    a href="/" class="pixel-chip is-active" { "back to studio home" }
                 }
             }
         }
@@ -322,33 +431,156 @@ fn render_head(title: &str, site: &SiteConfig) -> Html {
             meta property="og:title" content=(title);
             meta property="og:description" content=(site.site.description);
             meta property="og:type" content="website";
-            meta name="theme-color" content="#fff9f4";
+            meta name="theme-color" content="#ffffff";
             link rel="icon" type="image/svg+xml" href=(format!("/{}", site.baby.hero_image));
             link rel="stylesheet" href="/assets/styles.css";
         }
     }
 }
 
-fn decorative_sparkle_svg() -> Html {
+fn sketch_house_svg() -> Html {
     html! {
-        svg class="icon-sparkle" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" {
-            path fill="currentColor" d="M12 2l2.1 6.2L20.5 10l-6.4 1.8L12 18l-2.1-6.2L3.5 10l6.4-1.8z" {}
+        svg class="sketch-house" aria-hidden="true" viewBox="0 0 64 56" width="44" height="38" {
+            path d="M8 50V24L24 8l14 14v28H8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" {}
+            path d="M38 22h18v28H38" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" {}
+            rect x="19" y="34" width="9" height="16" fill="none" stroke="currentColor" stroke-width="1.8" {}
+            rect x="43" y="29" width="7" height="7" fill="none" stroke="currentColor" stroke-width="1.8" {}
+            circle cx="24" cy="19" r="2.2" fill="currentColor" {}
         }
     }
 }
 
-fn decorative_bunting_svg() -> Html {
+fn scribble_underline_svg() -> Html {
     html! {
-        svg class="hero-bunting" aria-hidden="true" viewBox="0 0 1200 72" preserveAspectRatio="none" {
-            path d="M0 12 Q300 46 600 18 T1200 14" fill="none" stroke="#e4b7a0" stroke-width="2.5" {}
-            polygon points="90,22 128,27 105,60" fill="#f3b6b0" {}
-            polygon points="210,31 248,34 226,66" fill="#f6cf78" {}
-            polygon points="330,32 368,29 349,62" fill="#b7d7c5" {}
-            polygon points="460,24 498,20 480,54" fill="#f3b6b0" {}
-            polygon points="620,18 658,15 640,49" fill="#f6cf78" {}
-            polygon points="760,12 798,10 780,44" fill="#b7d7c5" {}
-            polygon points="900,10 938,11 919,45" fill="#f3b6b0" {}
-            polygon points="1040,12 1078,14 1058,47" fill="#f6cf78" {}
+        svg class="scribble-art" aria-hidden="true" viewBox="0 0 110 22" {
+            path d="M4 12c28-5 74-7 100-2-22 6-52 8-76 6 18 2 44 2 62 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" {}
+        }
+    }
+}
+
+fn scribble_oval_svg() -> Html {
+    html! {
+        svg class="scribble-art scribble-oval-art" aria-hidden="true" viewBox="0 0 120 42" {
+            ellipse cx="60" cy="21" rx="54" ry="15" transform="rotate(-4 60 21)" fill="none" stroke="currentColor" stroke-width="1.8" {}
+        }
+    }
+}
+
+fn scribble_swoosh_svg() -> Html {
+    html! {
+        svg class="scribble-art" aria-hidden="true" viewBox="0 0 110 24" {
+            path d="M6 10c24 8 68 8 98 2M44 16c-3 4 4 6 6 1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" {}
+        }
+    }
+}
+
+fn scroll_chevrons_svg() -> Html {
+    html! {
+        svg class="scroll-chevrons" aria-hidden="true" viewBox="0 0 68 20" width="54" height="16" {
+            path d="M6 4l6 11 6-11M28 4l6 11 6-11M50 4l6 11 6-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {}
+        }
+    }
+}
+
+fn doodle_creature_svg() -> Html {
+    html! {
+        svg class="margin-doodle" aria-hidden="true" viewBox="0 0 130 110" width="96" height="82" {
+            path d="M44 48c-16-24-38-14-32 4 4 12 22 10 20-2-2-8-12-6-10 0" fill="none" stroke="#d9872b" stroke-width="2" stroke-linecap="round" {}
+            path d="M78 48c16-24 38-14 32 4-4 12-22 10-20-2 2-8 12-6 10 0" fill="none" stroke="#d9872b" stroke-width="2" stroke-linecap="round" {}
+            path d="M42 54c0-14 38-14 38 0v32H68v-14H54v14H42V54z" fill="none" stroke="#d9872b" stroke-width="2" stroke-linejoin="round" {}
+            circle cx="56" cy="56" r="2.2" fill="#d9872b" {}
+            circle cx="67" cy="56" r="2.2" fill="#d9872b" {}
+        }
+    }
+}
+
+fn doodle_snail_house_svg() -> Html {
+    html! {
+        svg class="margin-doodle" aria-hidden="true" viewBox="0 0 140 110" width="106" height="84" {
+            path d="M22 86c16 4 68 4 86 0 10-3 14-12 6-14-8-2-12 8-22 8-14 0-18-8-38-8-18 0-24 8-32 14z" fill="none" stroke="#287dc6" stroke-width="2" stroke-linejoin="round" {}
+            path d="M104 68l10-16M110 70l14-10" fill="none" stroke="#287dc6" stroke-width="2" stroke-linecap="round" {}
+            path d="M44 72V42l14-14 14 14v30z" fill="none" stroke="#287dc6" stroke-width="2" stroke-linejoin="round" {}
+            path d="M72 72V48l12-10 12 10v24z" fill="none" stroke="#287dc6" stroke-width="2" stroke-linejoin="round" {}
+            rect x="54" y="48" width="8" height="10" fill="none" stroke="#287dc6" stroke-width="1.6" {}
+            rect x="80" y="54" width="7" height="8" fill="none" stroke="#287dc6" stroke-width="1.6" {}
+        }
+    }
+}
+
+fn sticker_crown_svg() -> Html {
+    html! {
+        svg viewBox="0 0 110 76" width="110" height="76" {
+            path d="M12 62L6 20l26 18 23-28 23 28 26-18-6 42z" fill="#f6cf78" stroke="#2b2620" stroke-width="3" stroke-linejoin="round" {}
+            circle cx="55" cy="12" r="5" fill="#e45faa" stroke="#2b2620" stroke-width="2.5" {}
+            circle cx="30" cy="48" r="4" fill="#287dc6" {}
+            circle cx="55" cy="44" r="5" fill="#db1b1b" {}
+            circle cx="80" cy="48" r="4" fill="#2e8c2e" {}
+        }
+    }
+}
+
+fn birthday_plant_svg() -> Html {
+    html! {
+        svg viewBox="0 0 280 280" width="260" height="260" aria-hidden="true" {
+            /* Golden textured vase */
+            path d="M104 186c-22 18-24 64 2 76h68c26-12 24-58 2-76h-72z" fill="#f0b949" stroke="#2b2620" stroke-width="2.5" stroke-linejoin="round" {}
+            path d="M114 186v10M126 186v10M138 186v10M150 186v10M162 186v10" stroke="#ffffff" stroke-width="2" stroke-linecap="round" {}
+
+            /* Stage 1: Base sprout & small leaf */
+            g class="plant-layer plant-stage-1" {
+                path d="M140 186c-2-30-6-54-18-76" fill="none" stroke="#2e8c2e" stroke-width="4" stroke-linecap="round" {}
+                path d="M122 110c-18-8-34 2-32 16 14 4 28-4 32-16z" fill="#2e8c2e" stroke="#2b2620" stroke-width="2" {}
+                path d="M140 186c8-24 20-40 34-54" fill="none" stroke="#2e8c2e" stroke-width="3.5" stroke-linecap="round" {}
+                path d="M174 132c16-4 26 8 18 18-12 2-20-6-18-18z" fill="#46a346" stroke="#2b2620" stroke-width="2" {}
+            }
+
+            /* Stage 2: Taller stems & buds */
+            g class="plant-layer plant-stage-2" {
+                path d="M140 186c0-44 2-82 0-112" fill="none" stroke="#7a5738" stroke-width="3.5" stroke-linecap="round" {}
+                path d="M140 52c8 12 8 24 0 30-8-6-8-18 0-30z" fill="#f0b949" stroke="#2b2620" stroke-width="2" {}
+                path d="M132 186c-24-12-46-10-62-2" fill="none" stroke="#7a5738" stroke-width="3" stroke-linecap="round" {}
+                path d="M70 184c-14-6-20 4-14 14 10 2 18-4 14-14z" fill="#db1b1b" stroke="#2b2620" stroke-width="2" {}
+            }
+
+            /* Stage 3: Pink & blue blooms */
+            g class="plant-layer plant-stage-3" {
+                path d="M148 186c16-34 36-52 58-46" fill="none" stroke="#8a725a" stroke-width="3" stroke-linecap="round" {}
+                circle cx="212" cy="142" r="14" fill="#e45faa" stroke="#2b2620" stroke-width="2" {}
+                circle cx="212" cy="142" r="5" fill="#f6cf78" {}
+                path d="M134 186c-10-42-28-72-46-88" fill="none" stroke="#2e8c2e" stroke-width="3" stroke-linecap="round" {}
+                circle cx="84" cy="94" r="13" fill="#287dc6" stroke="#2b2620" stroke-width="2" {}
+                circle cx="84" cy="94" r="4.5" fill="#ffffff" {}
+            }
+
+            /* Stage 4: Full 1st birthday star crown bloom */
+            g class="plant-layer plant-stage-4" {
+                path d="M140 24l6 14 15 5-15 5-6 14-6-14-15-5 15-5z" fill="#f6cf78" stroke="#2b2620" stroke-width="2" {}
+                circle cx="110" cy="64" r="5" fill="#e45faa" {}
+                circle cx="172" cy="66" r="5" fill="#287dc6" {}
+                circle cx="192" cy="104" r="4.5" fill="#db1b1b" {}
+                circle cx="94" cy="138" r="4.5" fill="#f0b949" {}
+            }
+        }
+    }
+}
+
+fn curved_arrow_svg() -> Html {
+    html! {
+        svg class="curved-arrow" aria-hidden="true" viewBox="0 0 130 130" width="110" height="110" {
+            path d="M12 16c68 0 102 44 82 98" fill="none" stroke="#2b2620" stroke-width="2" stroke-linecap="round" {}
+            path d="M88 102l6 13 12-6" fill="none" stroke="#2b2620" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" {}
+        }
+    }
+}
+
+fn watering_can_svg() -> Html {
+    html! {
+        svg class="watering-can-svg" aria-hidden="true" viewBox="0 0 150 110" width="132" height="96" {
+            path d="M56 44L14 34" fill="none" stroke="#287dc6" stroke-width="7" stroke-linecap="round" {}
+            path d="M12 31l7 8" stroke="#287dc6" stroke-width="4" stroke-linecap="round" {}
+            path d="M54 34h46l8 58H48z" fill="#287dc6" stroke="#2b2620" stroke-width="2.5" stroke-linejoin="round" {}
+            path d="M100 38c24-2 30 34 6 42" fill="none" stroke="#287dc6" stroke-width="6" stroke-linecap="round" {}
+            path d="M62 74v10M72 74v10M82 74v10M92 74v10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" {}
         }
     }
 }

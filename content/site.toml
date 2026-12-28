@@ -2,9 +2,9 @@
 # Replace placeholder text and drop real photos into `assets/photos/` (use dash-separated filenames).
 
 [site]
-title = "Mishita Turns One — First Year Keepsake"
-subtitle = "365 Days of Giggles, Firsts & Little Wonders"
-description = "A first-birthday keepsake celebrating Mishita Panghal Chaudhary's magical first year."
+title = "mishita — first year studio"
+subtitle = "365 days of giggles, firsts & little wonders"
+description = "A handmade first-birthday keepsake celebrating Mishita Panghal Chaudhary's magical first year."
 footer_note = "Crafted with love in Rust for Mishita's 1st Birthday."
 
 [privacy]
@@ -14,15 +14,18 @@ noindex = true
 
 [baby]
 full_name = "Mishita Panghal Chaudhary"
-nickname = "Mishita"
-birthday_badge = "Turning One"
+nickname = "mishita"
+birthday_badge = "turning one"
+hero_greeting = "hi, im mishita. welcome to my first year."
 # ISO date used to compute her celebratory age/days badge (placeholder; replace with actual birth date)
 birth_date_iso = "2025-12-28"
 birth_date_display = "December 28, 2025"
 name_meaning = "Sweet, gentle, and radiant — bringing endless light and laughter to our home."
-story_intro = "From your tiniest yawn on day one to your joyful steps at one year old, every single day with you has been our favorite chapter. Here is a keepsake of your first trip around the sun."
+story_intro = "From your tiniest yawn on day one to your brave steps at one year old, every single day with you has felt like a page in our favorite picture book. Here is a little studio pinboard of your first trip around the sun."
 hero_image = "assets/photos/hero-mishita.svg"
-hero_image_alt = "Illustrated first-birthday keepsake portrait celebrating Mishita turning one"
+hero_image_alt = "Paper-cut studio nursery illustration with a wooden table, green plant, pink stool, blue lamp, and yellow clock celebrating Mishita turning one"
+portrait_image = "assets/photos/portrait-mishita.svg"
+portrait_image_alt = "Taped black-and-white style keepsake portrait illustration of Mishita smiling"
 
 [[birth_stats]]
 label = "Arrived"
@@ -37,7 +40,7 @@ detail = "Tiny bundle of joy (placeholder)"
 [[birth_stats]]
 label = "Birth Length"
 value = "50 cm"
-detail = "Already stretching toward the stars (placeholder)"
+detail = "Stretching toward the stars (placeholder)"
 
 [[birth_stats]]
 label = "First Year"
@@ -45,22 +48,22 @@ value = "365 Days"
 detail = "Countless cuddles, songs & smiles"
 
 [[favorites]]
-category = "Favorite Song"
+category = "giggle bug"
 item = "Twinkle, Twinkle & Clap-Along Rhymes"
 note = "Lights up with a big grin at the very first note."
 
 [[favorites]]
-category = "Favorite Bite"
+category = "banana fan"
 item = "Mashed Banana & Sweet Mango"
 note = "Guaranteed happy kicks in the high chair."
 
 [[favorites]]
-category = "Favorite Toy"
+category = "tiny explorer"
 item = "Wooden Stacking Rings & Soft Bunny"
-note = "Always ready to stack, knock down, and giggle."
+note = "Always ready to stack, knock down, and crawl after."
 
 [[favorites]]
-category = "Signature Move"
+category = "clap champ"
 item = "The Happy Wave & Tip-Toe Bounce"
 note = "Greets everyone in the room like an old friend."
 
@@ -101,7 +104,7 @@ month = 5
 quarter = 2
 title = "Rolling Explorer"
 date_label = "Month 5"
-highlight = "Mastered rolling across the playmat to reach shiny toys just out of reach."
+highlight = "Mastered rolling across the playmat to reach bright toys just out of reach."
 badge = "On the Move"
 
 [[milestones]]
@@ -155,18 +158,18 @@ badge = "Chatterbox"
 [[milestones]]
 month = 12
 quarter = 4
-title = "Wobbly First Steps & Turning One!"
+title = "Wobbly First Steps"
 date_label = "Month 12"
 highlight = "Took brave independent steps and celebrated one whole wonderful year."
 badge = "1st Birthday"
 
 [[gallery]]
-title = "Sweetest Morning Smile"
+title = "Sweetest Smile"
 category = "Milestones"
 caption = "Morning sunshine, rosy cheeks, and the grin that starts every day."
 date_label = "Month 2"
 image = "assets/photos/gallery-first-smile.svg"
-alt = "Illustrated keepsake card showing a smiling sun and baby rattle for Month 2"
+alt = "Cut-paper collage illustration of a smiling golden sun for Month 2"
 
 [[gallery]]
 title = "Playmat Explorer"
@@ -174,39 +177,39 @@ category = "Playtime"
 caption = "Reaching for bright rings and discovering every texture on the mat."
 date_label = "Month 5"
 image = "assets/photos/gallery-tummy-time.svg"
-alt = "Illustrated keepsake card featuring colorful stacking rings and clouds for Month 5"
+alt = "Cut-paper collage illustration of colorful stacking rings for Month 5"
 
 [[gallery]]
-title = "First Tastes Adventure"
+title = "First Tastes"
 category = "Favorites"
 caption = "Tiny spoonfuls, happy kicks, and plenty of adorable messes."
 date_label = "Month 6"
 image = "assets/photos/gallery-first-bite.svg"
-alt = "Illustrated keepsake card depicting a little bowl, spoon, and cheerful mango slice"
+alt = "Cut-paper collage illustration of a little bowl, spoon, and mango slice for Month 6"
 
 [[gallery]]
-title = "Crawling Across the Floor"
+title = "Tiny Explorer"
 category = "Milestones"
 caption = "Nowhere is too far when a shiny storybook waits on the rug."
 date_label = "Month 8"
 image = "assets/photos/gallery-tiny-explorer.svg"
-alt = "Illustrated keepsake card with tiny footprints, stars, and a storybook"
+alt = "Cut-paper collage illustration of an open picture book with colorful dots for Month 8"
 
 [[gallery]]
-title = "Songs & Clapping Time"
+title = "Songs & Claps"
 category = "Playtime"
 caption = "Bouncing along to every lullaby and clapping at the chorus."
 date_label = "Month 9"
 image = "assets/photos/gallery-music-giggles.svg"
-alt = "Illustrated keepsake card with musical notes and pastel bunting flags"
+alt = "Cut-paper collage illustration of red musical notes and stars for Month 9"
 
 [[gallery]]
-title = "One Whole Year of Mishita"
+title = "Turning One"
 category = "Birthday"
 caption = "One candle, big hugs, and our brightest celebration yet."
 date_label = "Month 12"
 image = "assets/photos/gallery-first-birthday.svg"
-alt = "Illustrated keepsake card showing a birthday cake with one lit candle and confetti"
+alt = "Cut-paper collage illustration of a birthday cake with one glowing candle for Month 12"
 
 [[wishes]]
 author = "Mom & Dad"

@@ -1,7 +1,7 @@
 (() => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // 1. Dynamic celebratory days/age counter from ISO birth date
+  // 1. Dynamic celebratory days counter from ISO birth date
   const ageCounter = document.getElementById('age-counter');
   if (ageCounter && ageCounter.dataset.birthDate) {
     const parts = ageCounter.dataset.birthDate.split('-').map(Number);
@@ -16,26 +16,9 @@
     }
   }
 
-  // 2. Milestone quarter filters
-  const milestoneButtons = Array.from(document.querySelectorAll('[data-milestone-filter]'));
-  const milestoneCards = Array.from(document.querySelectorAll('#milestone-list .milestone-card'));
-  for (const btn of milestoneButtons) {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.milestoneFilter;
-      for (const chip of milestoneButtons) {
-        const active = chip === btn;
-        chip.classList.toggle('is-active', active);
-        chip.setAttribute('aria-pressed', String(active));
-      }
-      for (const card of milestoneCards) {
-        card.hidden = target !== 'all' && card.dataset.quarter !== target;
-      }
-    });
-  }
-
-  // 3. Gallery category filters
+  // 2. Gallery category filters
   const galleryButtons = Array.from(document.querySelectorAll('[data-gallery-filter]'));
-  const galleryCards = Array.from(document.querySelectorAll('#gallery-list .gallery-card'));
+  const gallerySlots = Array.from(document.querySelectorAll('#gallery-list .pinned-slot'));
   for (const btn of galleryButtons) {
     btn.addEventListener('click', () => {
       const category = btn.dataset.galleryFilter;
@@ -44,13 +27,56 @@
         chip.classList.toggle('is-active', active);
         chip.setAttribute('aria-pressed', String(active));
       }
-      for (const card of galleryCards) {
-        card.hidden = category !== 'all' && card.dataset.category !== category;
+      for (const slot of gallerySlots) {
+        slot.hidden = category !== 'all' && slot.dataset.category !== category;
       }
     });
   }
 
-  // 4. Native <dialog> lightbox with closedby fallback
+  // 3. Milestone quarter filters
+  const milestoneButtons = Array.from(document.querySelectorAll('[data-milestone-filter]'));
+  const milestoneNotes = Array.from(document.querySelectorAll('#milestone-list .milestone-note'));
+  for (const btn of milestoneButtons) {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.milestoneFilter;
+      for (const chip of milestoneButtons) {
+        const active = chip === btn;
+        chip.classList.toggle('is-active', active);
+        chip.setAttribute('aria-pressed', String(active));
+      }
+      for (const note of milestoneNotes) {
+        note.hidden = target !== 'all' && note.dataset.quarter !== target;
+      }
+    });
+  }
+
+  // 4. Interactive persona tags + taped polaroid sticker switch
+  const personaButtons = Array.from(document.querySelectorAll('[data-persona-index]'));
+  const personaDetail = document.getElementById('persona-detail');
+  const portraitSticker = document.getElementById('portrait-sticker');
+  for (const btn of personaButtons) {
+    btn.addEventListener('click', () => {
+      const idx = btn.dataset.personaIndex || '0';
+      for (const tag of personaButtons) {
+        const selected = tag === btn;
+        tag.classList.toggle('is-selected', selected);
+        tag.setAttribute('aria-pressed', String(selected));
+      }
+      if (portraitSticker) {
+        portraitSticker.className = `portrait-sticker sticker-${Number(idx) % 4}`;
+      }
+      if (personaDetail) {
+        const item = btn.dataset.personaItem || '';
+        const note = btn.dataset.personaNote || '';
+        personaDetail.textContent = '';
+        const strong = document.createElement('strong');
+        strong.textContent = item;
+        personaDetail.append(strong, ` — ${note}`);
+      }
+    });
+  }
+
+  // 5. Native <dialog> lightbox with closedby fallback
   const lightbox = document.getElementById('gallery-lightbox');
   const lightboxImg = document.getElementById('lightbox-image');
   const lightboxTitle = document.getElementById('lightbox-title');
@@ -63,9 +89,9 @@
     let activeVisibleIdx = 0;
 
     const visibleTriggers = () =>
-      galleryCards
-        .filter((card) => !card.hidden)
-        .map((card) => card.querySelector('.gallery-trigger'))
+      gallerySlots
+        .filter((slot) => !slot.hidden)
+        .map((slot) => slot.querySelector('.pinned-card'))
         .filter(Boolean);
 
     const showItem = (triggers, idx) => {
@@ -83,8 +109,8 @@
       if (nextBtn) nextBtn.disabled = single;
     };
 
-    for (const card of galleryCards) {
-      const trigger = card.querySelector('.gallery-trigger');
+    for (const slot of gallerySlots) {
+      const trigger = slot.querySelector('.pinned-card');
       if (!trigger) continue;
       trigger.addEventListener('click', () => {
         const triggers = visibleTriggers();
@@ -106,7 +132,6 @@
       lightbox.returnValue = '';
     });
 
-    // Progressive fallback for browsers lacking <dialog closedby="any">
     if (!('closedBy' in HTMLDialogElement.prototype)) {
       const isOutside = (e) => {
         const rect = lightbox.getBoundingClientRect();
@@ -129,7 +154,7 @@
     }
   }
 
-  // 5. Birthday celebration burst (respects reduced motion)
+  // 6. Confetti helper (respects reduced motion)
   const celebrateBtn = document.getElementById('celebrate-btn');
   const celebrateStatus = document.getElementById('celebrate-status');
   const canvas = document.getElementById('confetti-canvas');
@@ -138,6 +163,7 @@
   let animFrameId = 0;
 
   const runConfetti = () => {
+    if (prefersReducedMotion.matches) return;
     if (!canvas || !(canvas instanceof HTMLCanvasElement)) return;
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -150,9 +176,9 @@
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const palette = ['#a83b56', '#f6cf78', '#7bb393', '#f3b6b0', '#e59a54'];
+    const palette = ['#2e8c2e', '#e45faa', '#287dc6', '#db1b1b', '#f0b949'];
     const pieces = Array.from({ length: 56 }, (_, i) => ({
-      x: width * 0.5 + (Math.random() - 0.5) * 180,
+      x: width * 0.5 + (Math.random() - 0.5) * 200,
       y: height * 0.35,
       vx: (Math.random() - 0.5) * 8,
       vy: -Math.random() * 7 - 3,
@@ -198,11 +224,86 @@
     if (celebrateStatus) {
       celebrateStatus.textContent =
         burstCount === 1
-          ? 'Happy 1st Birthday, Mishita! Wishing you a magical year ahead.'
-          : `Cheer #${burstCount} sent for Mishita's 1st birthday!`;
+          ? 'happy 1st birthday, mishita! wishing you a colorful year ahead.'
+          : `birthday cheer #${burstCount} sent for mishita!`;
     }
-    if (!prefersReducedMotion.matches) {
-      runConfetti();
-    }
+    runConfetti();
   });
+
+  // 7. Interactive "water mishita's birthday flower!" (click/keyboard OR pointer drag)
+  const canBtn = document.getElementById('watering-can-btn');
+  const plantEl = document.getElementById('birthday-plant');
+  const dropzoneEl = document.getElementById('plant-dropzone');
+  const stageLabel = document.getElementById('plant-stage-label');
+
+  if (canBtn && plantEl && dropzoneEl && stageLabel) {
+    let stage = 1;
+
+    const advanceStage = () => {
+      stage = stage >= 4 ? 1 : stage + 1;
+      plantEl.className = `birthday-plant stage-${stage}`;
+      plantEl.dataset.stage = String(stage);
+      if (!prefersReducedMotion.matches) {
+        plantEl.classList.add('is-boing');
+        setTimeout(() => plantEl.classList.remove('is-boing'), 420);
+      }
+      stageLabel.textContent =
+        stage === 4
+          ? 'bloom stage 4 of 4 — happy 1st birthday bloom! (tap to start over)'
+          : `bloom stage ${stage} of 4 — tap or drag the watering can`;
+      if (stage === 4) {
+        runConfetti();
+      }
+    };
+
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let movedDuringDrag = false;
+
+    const intersectsDropzone = (clientX, clientY) => {
+      const r = dropzoneEl.getBoundingClientRect();
+      return clientX >= r.left && clientX <= r.right && clientY >= r.top && clientY <= r.bottom;
+    };
+
+    canBtn.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      movedDuringDrag = false;
+      canBtn.classList.add('is-dragging');
+      canBtn.setPointerCapture(e.pointerId);
+    });
+
+    canBtn.addEventListener('pointermove', (e) => {
+      if (!canBtn.classList.contains('is-dragging')) return;
+      const dx = e.clientX - dragStartX;
+      const dy = e.clientY - dragStartY;
+      if (Math.hypot(dx, dy) > 8) {
+        movedDuringDrag = true;
+      }
+      canBtn.style.transform = `translate(${dx}px, ${dy}px) rotate(-14deg)`;
+      dropzoneEl.classList.toggle('is-drop-target', intersectsDropzone(e.clientX, e.clientY));
+    });
+
+    const finishDrag = (e) => {
+      if (!canBtn.classList.contains('is-dragging')) return;
+      canBtn.classList.remove('is-dragging');
+      canBtn.style.transform = '';
+      dropzoneEl.classList.remove('is-drop-target');
+      if (movedDuringDrag && intersectsDropzone(e.clientX, e.clientY)) {
+        advanceStage();
+      }
+    };
+
+    canBtn.addEventListener('pointerup', finishDrag);
+    canBtn.addEventListener('pointercancel', finishDrag);
+
+    canBtn.addEventListener('click', () => {
+      if (movedDuringDrag) {
+        movedDuringDrag = false;
+        return;
+      }
+      advanceStage();
+    });
+  }
 })();
