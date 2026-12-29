@@ -26,8 +26,8 @@ name_meaning = "Sweet, gentle, and radiant — bringing endless light and laught
 story_intro = "From your tiniest yawn on day one to your brave steps at one year old, every single day with you has felt like a page in our favorite picture book. Here is a little studio pinboard of your first trip around the sun."
 hero_image = "assets/photos/hero-mishita.svg"
 hero_image_alt = "Paper-cut studio nursery illustration with a wooden table, green plant, pink stool, blue lamp, and yellow clock celebrating Mishita turning one"
-portrait_image = "assets/photos/portrait-mishita.svg"
-portrait_image_alt = "Taped black-and-white style keepsake portrait illustration of Mishita smiling"
+portrait_image = "assets/photos/month-11.webp"
+portrait_image_alt = "Mishita smiling warmly in her light blue hoodie at 11 months"
 # Applies a gentle monochrome film filter on the taped portrait to match the studio scrapbook aesthetic
 portrait_monochrome = true
 
@@ -166,6 +166,22 @@ title = "Wobbly First Steps"
 date_label = "Month 12"
 highlight = "Took brave independent steps and celebrated one whole wonderful year."
 badge = "1st Birthday"
+
+[[gallery]]
+title = "Cozy Little Wizard"
+category = "Milestones"
+caption = "Wrapped up snug in a knit hat, tiny glasses, and burgundy-gold scarf at one month old."
+date_label = "Month 1"
+image = "assets/photos/month-01.webp"
+alt = "One-month-old Mishita sleeping peacefully wrapped in a knit hat, round glasses, and burgundy-gold scarf"
+
+[[gallery]]
+title = "Sunny Hoodie Smiles"
+category = "Milestones"
+caption = "Big sparkling eyes and bright winter-sunshine giggles at eleven months."
+date_label = "Month 11"
+image = "assets/photos/month-11.webp"
+alt = "Eleven-month-old Mishita smiling happily in a patterned light blue hoodie"
 
 [[gallery]]
 title = "Sweetest Smile"

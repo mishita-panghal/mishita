@@ -28,3 +28,4 @@ rustc-ice-*.txt
 /.cloudflare/
 /.wrangler/
 /node_modules/
+/originals/

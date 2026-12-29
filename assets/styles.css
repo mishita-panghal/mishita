@@ -478,9 +478,9 @@ dd {
 
 .pinned-paper img {
   inline-size: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #f9f6f3;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #faf7f4;
 }
 
 .pushpin {
@@ -614,24 +614,24 @@ dd {
 
 .portrait-sticker {
   position: absolute;
-  inset-block-start: 10%;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  inline-size: 5.5rem;
+  inset-block-start: 3%;
+  inset-inline-end: 6%;
+  transform: rotate(10deg);
+  inline-size: 4.3rem;
   filter: drop-shadow(0 6px 8px rgb(43 38 32 / 25%));
   transition: transform 0.25s ease;
 }
 
 .portrait-sticker.sticker-1 {
-  transform: translateX(-50%) rotate(-8deg) scale(1.04);
+  transform: rotate(-10deg) scale(1.06);
 }
 
 .portrait-sticker.sticker-2 {
-  transform: translateX(-50%) rotate(7deg) scale(1.04);
+  transform: rotate(14deg) scale(1.06);
 }
 
 .portrait-sticker.sticker-3 {
-  transform: translateX(-50%) rotate(-4deg) scale(1.08);
+  transform: rotate(-4deg) scale(1.08);
 }
 
 .polaroid-caption {
