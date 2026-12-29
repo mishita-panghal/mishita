@@ -154,7 +154,9 @@ pub fn render_index(site: &SiteConfig) -> String {
                                 figure class="taped-polaroid" {
                                     span class="masking-tape" aria-hidden="true" {}
                                     div class="polaroid-frame" {
+                                        @let portrait_class = if site.baby.portrait_monochrome { "polaroid-monochrome" } else { "" };
                                         img
+                                            class=(portrait_class)
                                             src=(format!("/{}", site.baby.portrait_image))
                                             alt=(site.baby.portrait_image_alt)
                                             width="480"
@@ -418,7 +420,22 @@ pub fn render_not_found(site: &SiteConfig) -> String {
     markup.into_string()
 }
 
+fn og_image_url(site: &SiteConfig) -> String {
+    let rel = format!("/{}", site.baby.hero_image.trim_start_matches('/'));
+    match site
+        .site
+        .base_url
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+    {
+        Some(base) => format!("{}{}", base.trim_end_matches('/'), rel),
+        None => rel,
+    }
+}
+
 fn render_head(title: &str, site: &SiteConfig) -> Html {
+    let og_image = og_image_url(site);
     html! {
         head {
             meta charset="utf-8";
@@ -431,6 +448,9 @@ fn render_head(title: &str, site: &SiteConfig) -> Html {
             meta property="og:title" content=(title);
             meta property="og:description" content=(site.site.description);
             meta property="og:type" content="website";
+            meta property="og:image" content=(og_image);
+            meta property="og:image:alt" content=(site.baby.hero_image_alt);
+            meta name="twitter:card" content="summary_large_image";
             meta name="theme-color" content="#ffffff";
             link rel="icon" type="image/svg+xml" href=(format!("/{}", site.baby.hero_image));
             link rel="stylesheet" href="/assets/styles.css";
@@ -582,5 +602,53 @@ fn watering_can_svg() -> Html {
             path d="M100 38c24-2 30 34 6 42" fill="none" stroke="#287dc6" stroke-width="6" stroke-linecap="round" {}
             path d="M62 74v10M72 74v10M82 74v10M92 74v10" stroke="#ffffff" stroke-width="3" stroke-linecap="round" {}
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use std::fs;
+    use std::path::PathBuf;
+
+    use super::*;
+
+    fn load_sample_site() -> SiteConfig {
+        let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+        let raw = fs::read_to_string(root.join("content/site.toml")).expect("site.toml");
+        SiteConfig::from_toml_str(&raw).expect("valid site.toml")
+    }
+
+    #[test]
+    fn render_index_escapes_html_in_toml_fields() {
+        let mut site = load_sample_site();
+        site.baby.story_intro = r#"<script>alert("xss")</script> & hugs"#.to_string();
+
+        let html = render_index(&site);
+        assert!(!html.contains("<script>alert"));
+        assert!(html.contains("&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt; &amp; hugs"));
+    }
+
+    #[test]
+    fn render_index_sets_lcp_priority_and_og_image() {
+        let mut site = load_sample_site();
+        site.site.base_url = Some("https://mishita.pages.dev/".to_string());
+
+        let html = render_index(&site);
+        assert!(html.contains(r#"fetchpriority="high""#));
+        assert!(
+            html.contains(r#"content="https://mishita.pages.dev/assets/photos/hero-mishita.svg""#)
+        );
+        assert!(html.contains("polaroid-monochrome"));
+    }
+
+    #[test]
+    fn render_supports_public_indexing_and_color_portrait() {
+        let mut site = load_sample_site();
+        site.privacy.noindex = false;
+        site.baby.portrait_monochrome = false;
+
+        let html = render_index(&site);
+        assert!(!html.contains(r#"name="robots" content="noindex, nofollow""#));
+        assert!(!html.contains(r#"class="polaroid-monochrome""#));
     }
 }

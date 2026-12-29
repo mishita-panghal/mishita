@@ -118,4 +118,13 @@ mod tests {
         assert!(dist.join(&site.baby.hero_image).is_file());
         assert!(dist.join(&site.baby.portrait_image).is_file());
     }
+
+    #[test]
+    fn public_privacy_allows_crawlers_and_drops_x_robots_header() {
+        let robots = render_robots_txt(false);
+        let headers = render_cloudflare_headers(false);
+        assert!(robots.contains("Allow: /"));
+        assert!(!robots.contains("Disallow: /"));
+        assert!(!headers.contains("X-Robots-Tag"));
+    }
 }

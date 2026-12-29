@@ -170,6 +170,23 @@ dd {
   transition: opacity 0.2s ease;
 }
 
+@media (max-width: 620px) {
+  .chrome-inner {
+    gap: 0.25rem 0.65rem;
+    padding-block: 0.4rem;
+  }
+
+  .studio-nav-list {
+    gap: 0.15rem 0.65rem;
+  }
+
+  .nav-scribble {
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    padding-inline: 0.15rem;
+  }
+}
+
 .nav-scribble:hover {
   opacity: 0.62;
 }
@@ -461,9 +478,9 @@ dd {
 
 .pinned-paper img {
   inline-size: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  background: #f9f6f3;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  background: #faf7f4;
 }
 
 .pushpin {
@@ -591,26 +608,30 @@ dd {
   object-fit: cover;
 }
 
+.polaroid-monochrome {
+  filter: grayscale(100%) contrast(1.04);
+}
+
 .portrait-sticker {
   position: absolute;
-  inset-block-start: 10%;
-  inset-inline-start: 50%;
-  transform: translateX(-50%);
-  inline-size: 5.5rem;
+  inset-block-start: 3%;
+  inset-inline-end: 6%;
+  transform: rotate(10deg);
+  inline-size: 4.3rem;
   filter: drop-shadow(0 6px 8px rgb(43 38 32 / 25%));
   transition: transform 0.25s ease;
 }
 
 .portrait-sticker.sticker-1 {
-  transform: translateX(-50%) rotate(-8deg) scale(1.04);
+  transform: rotate(-10deg) scale(1.06);
 }
 
 .portrait-sticker.sticker-2 {
-  transform: translateX(-50%) rotate(7deg) scale(1.04);
+  transform: rotate(14deg) scale(1.06);
 }
 
 .portrait-sticker.sticker-3 {
-  transform: translateX(-50%) rotate(-4deg) scale(1.08);
+  transform: rotate(-4deg) scale(1.08);
 }
 
 .polaroid-caption {
@@ -679,17 +700,17 @@ dd {
 .persona-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem 0.75rem;
+  gap: 0.4rem 0.45rem;
 }
 
 .persona-tag {
   min-block-size: 44px;
-  padding: 0.25rem 0.55rem;
+  padding: 0.25rem 0.42rem;
   border: 1px solid transparent;
   border-radius: 0.25rem;
   background: transparent;
   font-family: var(--font-pixel);
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
