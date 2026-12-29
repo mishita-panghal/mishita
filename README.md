@@ -109,19 +109,15 @@ npx -y cf auth login
 npx -y cf deploy ./dist
 ```
 
-### Option B: Cloudflare Pages / Workers Builds (from `main`)
+### Option B: Auto-Deploy to Cloudflare Pages on Merge to `main` (GitHub Actions)
 
-Because Cloudflare's default build image does not pre-install Rust/Cargo, install `rustup` non-interactively in the **Build command**:
+[.github/workflows/ci-dev.yml](.github/workflows/ci-dev.yml) runs `fmt`, `clippy`, `test`, `check`, and `build` on `dev` and `main`, and deploys `./dist` to Cloudflare Pages when pushed to `main`:
 
-- **Build command:**
-  ```bash
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && "$HOME/.cargo/bin/cargo" run -- build
-  ```
-- **Cloudflare Pages → Build output directory:** `dist`
-- **Cloudflare Workers Builds → Deploy command:**
-  ```bash
-  npx wrangler deploy --assets=./dist --name=mishita --compatibility-date=2026-12-28
-  ```
+1. Create the Pages project once (in Cloudflare Dashboard → **Workers & Pages → Create → Pages → Direct Upload**, or via `npx -y wrangler pages project create mishita --production-branch=main`).
+2. Add GitHub repository secrets (**Settings → Secrets and variables → Actions**):
+   - `CLOUDFLARE_API_TOKEN` (Cloudflare API token with **Account → Cloudflare Pages → Edit**)
+   - `CLOUDFLARE_ACCOUNT_ID`
+3. *(Optional)* Add repository variable `CLOUDFLARE_PAGES_PROJECT` if your Pages project name is not `mishita`.
 
 ---
 

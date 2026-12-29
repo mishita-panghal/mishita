@@ -1,4 +1,4 @@
-name: CI (dev)
+name: CI & Deploy (Cloudflare Pages)
 
 on:
   push:
@@ -37,3 +37,26 @@ jobs:
         with:
           name: site-dist
           path: dist/
+
+  deploy-pages:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download built site artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: site-dist
+          path: dist
+
+      - name: Deploy ./dist to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJECT_NAME: ${{ vars.CLOUDFLARE_PAGES_PROJECT || 'mishita' }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "::error::Missing CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID repository secrets."
+            exit 1
+          fi
+          npx -y wrangler pages deploy ./dist --project-name="$PROJECT_NAME" --branch=main
