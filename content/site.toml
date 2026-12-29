@@ -6,8 +6,8 @@ title = "mishita — first year studio"
 subtitle = "365 days of giggles, firsts & little wonders"
 description = "A handmade first-birthday keepsake celebrating Mishita Panghal Chaudhary's magical first year."
 footer_note = "Crafted with love in Rust for Mishita's 1st Birthday."
-# Optional live origin for absolute og:image social preview tags (uncomment once your final URL is set):
-# base_url = "https://mishita.pages.dev"
+# Live origin for absolute og:image social preview tags:
+base_url = "https://mishita.pages.dev"
 
 [privacy]
 # Keeps search engines from indexing the site by emitting <meta name="robots" content="noindex, nofollow">,
@@ -19,9 +19,9 @@ full_name = "Mishita Panghal Chaudhary"
 nickname = "mishita"
 birthday_badge = "turning one"
 hero_greeting = "hi, im mishita. welcome to my first year."
-# ISO date used to compute her celebratory age/days badge (placeholder; replace with actual birth date)
-birth_date_iso = "2025-12-28"
-birth_date_display = "December 28, 2025"
+# ISO date used to compute her celebratory age/days badge
+birth_date_iso = "2026-01-07"
+birth_date_display = "January 7, 2026"
 name_meaning = "Sweet, gentle, and radiant — bringing endless light and laughter to our home."
 story_intro = "From your tiniest yawn on day one to your brave steps at one year old, every single day with you has felt like a page in our favorite picture book. Here is a little studio pinboard of your first trip around the sun."
 hero_image = "assets/photos/hero-mishita.svg"
@@ -33,8 +33,8 @@ portrait_monochrome = true
 
 [[birth_stats]]
 label = "Arrived"
-value = "Winter Morning"
-detail = "Edit exact date & time in content/site.toml"
+value = "January 7, 2026"
+detail = "The day our little star arrived"
 
 [[birth_stats]]
 label = "Birth Weight"
@@ -47,9 +47,9 @@ value = "50 cm"
 detail = "Stretching toward the stars (placeholder)"
 
 [[birth_stats]]
-label = "First Year"
-value = "365 Days"
-detail = "Countless cuddles, songs & smiles"
+label = "First Birthday"
+value = "January 7, 2027"
+detail = "Celebrating her first trip around the sun"
 
 [[favorites]]
 category = "giggle bug"
