@@ -1,8 +1,8 @@
 [package]
-name = "mishita_panghal_chaudhary"
+name = "mishita"
 version = "0.1.0"
 edition = "2024"
-description = "Pure Rust static site generator for Mishita Panghal Chaudhary's 1st birthday keepsake website, deployed on Cloudflare Workers Static Assets."
+description = "Pure Rust static site generator for Mishita Panghal Chaudhary's 1st birthday keepsake website, deployed on Cloudflare."
 license = "MIT"
 
 [dependencies]

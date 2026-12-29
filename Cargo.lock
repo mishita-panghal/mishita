@@ -104,7 +104,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "mishita_panghal_chaudhary"
+name = "mishita"
 version = "0.1.0"
 dependencies = [
  "maud",

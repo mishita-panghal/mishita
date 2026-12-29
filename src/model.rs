@@ -23,6 +23,8 @@ pub struct SiteMeta {
     pub subtitle: String,
     pub description: String,
     pub footer_note: String,
+    #[serde(default)]
+    pub base_url: Option<String>,
 }
 
 /// Search-indexing privacy defaults for the keepsake site.
@@ -46,6 +48,12 @@ pub struct BabyProfile {
     pub hero_image_alt: String,
     pub portrait_image: String,
     pub portrait_image_alt: String,
+    #[serde(default = "default_true")]
+    pub portrait_monochrome: bool,
+}
+
+fn default_true() -> bool {
+    true
 }
 
 /// Key-value birth or first-year summary card.
@@ -118,6 +126,18 @@ impl SiteConfig {
             "baby.portrait_image_alt",
             &mut errors,
         );
+
+        if let Some(base_url) = &self.site.base_url {
+            let trimmed = base_url.trim();
+            if !trimmed.is_empty()
+                && !trimmed.starts_with("https://")
+                && !trimmed.starts_with("http://")
+            {
+                errors.push(format!(
+                    "site.base_url ('{trimmed}') must start with https:// or http://"
+                ));
+            }
+        }
 
         if !is_valid_iso_date(&self.baby.birth_date_iso) {
             errors.push(format!(
@@ -237,6 +257,7 @@ mod tests {
         let mut site = SiteConfig::from_toml_str(&raw).expect("valid toml");
 
         site.baby.hero_image = "assets/../secret.svg".to_string();
+        site.site.base_url = Some("mishita.pages.dev".to_string());
         site.milestones[1].month = site.milestones[0].month;
         site.milestones[1].quarter = 9;
 
@@ -246,6 +267,10 @@ mod tests {
         assert!(
             errs.iter()
                 .any(|e| e.contains("must stay inside 'assets/'"))
+        );
+        assert!(
+            errs.iter()
+                .any(|e| e.contains("must start with https:// or http://"))
         );
         assert!(errs.iter().any(|e| e.contains("duplicate milestone month")));
         assert!(errs.iter().any(|e| e.contains("must be between 1 and 4")));

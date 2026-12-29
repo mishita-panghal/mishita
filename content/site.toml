@@ -6,6 +6,8 @@ title = "mishita — first year studio"
 subtitle = "365 days of giggles, firsts & little wonders"
 description = "A handmade first-birthday keepsake celebrating Mishita Panghal Chaudhary's magical first year."
 footer_note = "Crafted with love in Rust for Mishita's 1st Birthday."
+# Optional live origin for absolute og:image social preview tags (uncomment once your final URL is set):
+# base_url = "https://mishita.pages.dev"
 
 [privacy]
 # Keeps search engines from indexing the site by emitting <meta name="robots" content="noindex, nofollow">,
@@ -26,6 +28,8 @@ hero_image = "assets/photos/hero-mishita.svg"
 hero_image_alt = "Paper-cut studio nursery illustration with a wooden table, green plant, pink stool, blue lamp, and yellow clock celebrating Mishita turning one"
 portrait_image = "assets/photos/portrait-mishita.svg"
 portrait_image_alt = "Taped black-and-white style keepsake portrait illustration of Mishita smiling"
+# Applies a gentle monochrome film filter on the taped portrait to match the studio scrapbook aesthetic
+portrait_monochrome = true
 
 [[birth_stats]]
 label = "Arrived"

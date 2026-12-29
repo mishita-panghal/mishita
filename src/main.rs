@@ -1,10 +1,10 @@
 use std::env;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process;
 
-use mishita_panghal_chaudhary::model::SiteConfig;
-use mishita_panghal_chaudhary::static_files::build_dist;
+use mishita::model::SiteConfig;
+use mishita::static_files::build_dist;
 
 enum Command {
     Build,
@@ -22,6 +22,16 @@ fn parse_command() -> Result<Command, String> {
     }
 }
 
+/// Prefers `cwd` when invoked inside a project checkout so moving directories never breaks cached builds.
+fn resolve_project_root(cwd: Option<&Path>, manifest_dir: &Path) -> PathBuf {
+    if let Some(dir) = cwd
+        && dir.join("content/site.toml").is_file()
+    {
+        return dir.to_path_buf();
+    }
+    manifest_dir.to_path_buf()
+}
+
 fn main() {
     let command = match parse_command() {
         Ok(cmd) => cmd,
@@ -31,7 +41,8 @@ fn main() {
         }
     };
 
-    let root = PathBuf::from(env!("CARGO_MANIFEST_DIR"));
+    let cwd = env::current_dir().ok();
+    let root = resolve_project_root(cwd.as_deref(), Path::new(env!("CARGO_MANIFEST_DIR")));
     let config_path = root.join("content/site.toml");
     let raw = match fs::read_to_string(&config_path) {
         Ok(content) => content,
@@ -75,5 +86,35 @@ fn main() {
                 dist.display()
             );
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use tempfile::tempdir;
+
+    use super::*;
+
+    #[test]
+    fn prefers_cwd_with_site_toml_over_manifest_dir() {
+        let cwd_tmp = tempdir().expect("tempdir");
+        fs::create_dir_all(cwd_tmp.path().join("content")).expect("content dir");
+        fs::write(cwd_tmp.path().join("content/site.toml"), "").expect("site.toml");
+
+        let fallback = Path::new("/nonexistent/old/path");
+        assert_eq!(
+            resolve_project_root(Some(cwd_tmp.path()), fallback),
+            cwd_tmp.path()
+        );
+    }
+
+    #[test]
+    fn falls_back_to_manifest_dir_when_cwd_lacks_site_toml() {
+        let empty_tmp = tempdir().expect("tempdir");
+        let fallback = Path::new("/manifest/path");
+        assert_eq!(
+            resolve_project_root(Some(empty_tmp.path()), fallback),
+            fallback
+        );
     }
 }
