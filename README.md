@@ -1,39 +1,108 @@
-# mishita
+# mishita — First Year Studio
 
-Pure Rust static site generator (`maud` + TOML content) for **Mishita Panghal Chaudhary's 1st Birthday Keepsake Website**, built to deploy on **Cloudflare** (Workers Static Assets or Pages).
+[![CI (dev)](https://github.com/mishita-panghal/mishita/actions/workflows/ci-dev.yml/badge.svg?branch=dev)](https://github.com/mishita-panghal/mishita/actions/workflows/ci-dev.yml)
+![Rust Edition 2024](https://img.shields.io/badge/Rust-Edition_2024-000000?logo=rust&logoColor=white)
+![Maud 0.28](https://img.shields.io/badge/Templating-Maud_0.28-b83781)
+![Cloudflare Workers & Pages](https://img.shields.io/badge/Hosting-Cloudflare_Workers_%2F_Pages-F38020?logo=cloudflare&logoColor=white)
+![License: MIT](https://img.shields.io/badge/License-MIT-247424)
+
+**Tags:** `rust` · `maud` · `static-site-generator` · `ssg` · `toml` · `cloudflare-workers` · `cloudflare-pages` · `accessible-web` · `zero-js-build` · `keepsake`
+
+A pure-Rust static site generator (`maud` + TOML content) built for **Mishita Panghal Chaudhary's 1st Birthday Keepsake Website**, featuring a handmade pinboard/scrapbook aesthetic and deployed on **Cloudflare**.
+
+---
+
+## Tech Stack
+
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Language & Runtime** | **Rust** (`Edition 2024`) | Zero-Node static build CLI (`check` + `build` commands) |
+| **HTML Templating** | **`maud` `0.28`** | Compile-time checked HTML5 markup with automatic escaping |
+| **Content & Validation** | **`toml` `1.2` + `serde` `1.0`** | Structured data in `content/site.toml` with ISO-date, quarter, URL, and asset-path checks |
+| **Styling & Design** | **Modern Vanilla CSS** | White/cream pinboard bands, 3D pushpins, masking tape, CSS Grid/Flexbox, `clamp()`, logical properties, WCAG AA contrast, `prefers-reduced-motion`, and Forced Colors Mode support |
+| **Typography** | **Self-hosted `Pixelify Sans` (WOFF2) + System Sans** | Local `400`/`500` WOFF2 fonts (`assets/fonts/`, SIL OFL) — zero third-party font tracking |
+| **Client Interactivity** | **Progressive Vanilla JS** | Native `<dialog closedby="any">` lightbox (with pointer-bounds fallback), category/quarter filters, portrait sticker switcher, confetti burst, and drag-or-tap birthday flower |
+| **Media & Artwork** | **EXIF-stripped WebP + Inline/Static SVGs** | Lightweight WebP baby photos (`< 100 KB` each, GPS/camera EXIF stripped) and custom paper-cut SVG keepsakes |
+| **Privacy & Security** | **Generated Headers & Robots Rules** | `<meta name="robots" content="noindex, nofollow">`, `robots.txt`, and Cloudflare `_headers` (`X-Robots-Tag`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) |
+| **Hosting & CI** | **Cloudflare Workers Static Assets / Pages + GitHub Actions** | Global edge CDN delivery + automated `fmt`, `clippy`, `test`, and `build` checks on `dev` |
+
+---
+
+## Features
+
+- **Studio Nursery Hero:** Paper-cut nursery illustration, live days-bright counter computed from `birth_date_iso`, and interactive confetti celebration button.
+- **Keepsake Pinboard Gallery (`#gallery`):** Category-filterable pinned square cards with organic desktop tilt, 3D pushpins, margin doodles, and an accessible `<dialog>` lightbox (`Previous` / `Next` / `Close` + backdrop light-dismiss).
+- **About & Taped Polaroid (`#story`):** Masking-taped portrait (supporting optional monochrome film treatment via `portrait_monochrome = true`), birth snapshot stats, and interactive color-coded persona tags that switch the portrait sticker and favorite note.
+- **Twelve Little Months (`#milestones`):** Quarter-filterable (`M1–3`, `M4–6`, `M7–9`, `M10–12`) pinned milestone notes across her full first year.
+- **Interactive Birthday Flower & Family Wishes (`#wishes`):** Drag or tap (keyboard-accessible) watering can that grows the birthday flower through 4 bloom stages with confetti, paired with family blessings and a custom `404.html`.
+
+---
+
+## Repository Structure
+
+```text
+mishita/
+├── .github/workflows/ci-dev.yml  # CI checks (fmt, clippy, test, check, build) for `dev`
+├── Cargo.toml                    # `mishita` crate manifest (maud, serde, toml, tempfile)
+├── content/
+│   └── site.toml                 # Editable baby profile, stats, milestones, gallery, wishes
+├── assets/
+│   ├── fonts/                    # Self-hosted Pixelify Sans WOFF2 + SIL Open Font License
+│   ├── photos/                   # Optimized WebPs (month-01.webp, month-11.webp) & SVGs
+│   ├── app.js                    # Progressive-enhancement lightbox, filters, confetti & plant
+│   └── styles.css                # Handmade studio pinboard theme & accessibility rules
+├── src/
+│   ├── main.rs                   # CLI (`check` / `build`) + CWD-aware root path resolution
+│   ├── model.rs                  # Typed TOML schema + validation rules
+│   ├── render.rs                 # Maud HTML templates (`index.html`, `404.html`, OG tags)
+│   └── static_files.rs           # Static asset copy + `robots.txt` & `_headers` generator
+├── originals/                    # Gitignored local storage for raw camera photos
+└── dist/                         # Gitignored generated site output deployed to Cloudflare
+```
+
+---
 
 ## Local Development
 
 ```bash
-# Validate content/site.toml and asset paths
+# Validate content/site.toml and verify all referenced assets exist
 cargo run -- check
 
-# Build static files into ./dist
+# Build static output into ./dist
 cargo run -- build
 
-# Run tests, clippy, and formatting checks
+# Formatting, lints, and unit/integration tests
 cargo fmt --check
 cargo clippy --all-targets -- -D warnings
 cargo test
-```
 
-To preview locally:
-
-```bash
+# Preview locally
 python3 -m http.server 4173 --directory dist
 ```
 
-## Customizing Content & Photos
+---
 
-1. Edit [content/site.toml](content/site.toml) to update birth details, first-year favorites, monthly milestones, gallery items, and family wishes.
-2. Add real photos to `assets/photos/` (prefer dash-separated filenames like `month-02-smile.webp`) and update the matching paths in [content/site.toml](content/site.toml).
-3. Toggle `portrait_monochrome = true` under `[baby]` for the monochrome taped-polaroid aesthetic (or `false` for full color).
-4. Optional `base_url` under `[site]` (e.g. `base_url = "https://mishita.pages.dev"`) emits absolute `og:image` share preview URLs.
-5. Privacy defaults (`noindex = true`) emit `<meta name="robots" content="noindex, nofollow">`, `robots.txt` (`Disallow: /`), and `X-Robots-Tag: noindex, nofollow` in `_headers`.
+## Customizing Content & Optimizing Photos
+
+1. Edit [content/site.toml](content/site.toml) to update birth details, milestones, favorites, gallery captions, and family wishes.
+2. Convert new photos to **EXIF-stripped WebP** under `assets/photos/` (using dash-separated filenames like `month-02-smile.webp`) so personal metadata stays private and mobile pages stay fast:
+   ```python
+   from PIL import Image, ImageOps
+
+   img = ImageOps.exif_transpose(Image.open("originals/RAW_PHOTO.jpg"))
+   img.thumbnail((1200, 1200), Image.Resampling.LANCZOS)
+   img.save("assets/photos/month-02-smile.webp", "WEBP", quality=84, method=6)
+   ```
+3. Optional config flags in [content/site.toml](content/site.toml):
+   - `portrait_monochrome = true` under `[baby]` renders the taped polaroid in monochrome (set `false` for full color).
+   - `base_url = "https://mishita.pages.dev"` under `[site]` emits absolute `og:image` link-preview URLs.
+   - `noindex = true` under `[privacy]` blocks search engines via `<meta name="robots">`, `robots.txt`, and `X-Robots-Tag`.
+
+---
 
 ## Cloudflare Deployment
 
-### Option A: CLI Deploy (Workers Static Assets)
+### Option A: Cloudflare CLI (`cf`) from Local
 
 ```bash
 npx -y cf auth login
@@ -42,12 +111,21 @@ npx -y cf deploy ./dist
 
 ### Option B: Cloudflare Pages / Workers Builds (from `main`)
 
+Because Cloudflare's default build image does not pre-install Rust/Cargo, install `rustup` non-interactively in the **Build command**:
+
 - **Build command:**
   ```bash
   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y && "$HOME/.cargo/bin/cargo" run -- build
   ```
-- **Pages Build output directory:** `dist`
-- **Workers Builds Deploy command:**
+- **Cloudflare Pages → Build output directory:** `dist`
+- **Cloudflare Workers Builds → Deploy command:**
   ```bash
   npx wrangler deploy --assets=./dist --name=mishita --compatibility-date=2026-12-28
   ```
+
+---
+
+## Branching Workflow & License
+
+- Active development happens on **`dev`**; verified updates merge into **`main`** for production deployment.
+- Licensed under the [MIT License](LICENSE).
