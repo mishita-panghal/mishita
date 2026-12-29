@@ -347,8 +347,19 @@ pub fn render_index(site: &SiteConfig) -> String {
                 }
 
                 footer class="studio-footer" {
-                    div class="studio-container" {
-                        p { "built with rust + maud · cloudflare workers static assets" }
+                    div class="studio-container footer-stack" {
+                        div id="visit-stats" class="visit-stats" aria-label="Studio visit counter" hidden {
+                            p class="visit-stat-pill" {
+                                span class="visit-stat-label" { "VISITORS" }
+                                strong id="visitor-count" class="visit-stat-value" { "0" }
+                            }
+                            span class="visit-stat-dot" aria-hidden="true" { "·" }
+                            p class="visit-stat-pill" {
+                                span class="visit-stat-label" { "PAGE VIEWS" }
+                                strong id="pageview-count" class="visit-stat-value" { "0" }
+                            }
+                        }
+                        p { "built with rust + maud · cloudflare pages" }
                     }
                 }
 
@@ -639,6 +650,9 @@ mod tests {
             html.contains(r#"content="https://mishita.pages.dev/assets/photos/hero-mishita.svg""#)
         );
         assert!(html.contains("polaroid-monochrome"));
+        assert!(html.contains(r#"id="visit-stats""#));
+        assert!(html.contains(r#"id="visitor-count""#));
+        assert!(html.contains(r#"id="pageview-count""#));
     }
 
     #[test]

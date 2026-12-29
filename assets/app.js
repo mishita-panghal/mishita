@@ -306,4 +306,47 @@
       advanceStage();
     });
   }
+
+  // 8. Privacy-friendly Cloudflare KV visitor & page-view counter
+  const visitStatsEl = document.getElementById('visit-stats');
+  const visitorCountEl = document.getElementById('visitor-count');
+  const pageviewCountEl = document.getElementById('pageview-count');
+
+  if (visitStatsEl && visitorCountEl && pageviewCountEl && document.visibilityState !== 'prerender') {
+    const VISITOR_KEY = 'mishita_visited_v1';
+    let isNewVisitor = false;
+    try {
+      isNewVisitor = !window.localStorage.getItem(VISITOR_KEY);
+    } catch {
+      isNewVisitor = false;
+    }
+
+    fetch('/api/visits', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ isNewVisitor }),
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data || data.configured !== true) return;
+        const fmt = new Intl.NumberFormat();
+        if (typeof data.visitors === 'number') {
+          visitorCountEl.textContent = fmt.format(data.visitors);
+        }
+        if (typeof data.pageViews === 'number') {
+          pageviewCountEl.textContent = fmt.format(data.pageViews);
+        }
+        visitStatsEl.hidden = false;
+        if (isNewVisitor) {
+          try {
+            window.localStorage.setItem(VISITOR_KEY, '1');
+          } catch {
+            // Ignore storage errors in restricted browsing modes
+          }
+        }
+      })
+      .catch(() => {
+        // Static-only local previews silently keep the counter hidden
+      });
+  }
 })();
