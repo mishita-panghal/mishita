@@ -21,7 +21,8 @@ A pure-Rust static site generator (`maud` + TOML content) built for **Mishita Pa
 | **Content & Validation** | **`toml` `1.2` + `serde` `1.0`** | Structured data in `content/site.toml` with ISO-date, quarter, URL, and asset-path checks |
 | **Styling & Design** | **Modern Vanilla CSS** | White/cream pinboard bands, 3D pushpins, masking tape, CSS Grid/Flexbox, `clamp()`, logical properties, WCAG AA contrast, `prefers-reduced-motion`, and Forced Colors Mode support |
 | **Typography** | **Self-hosted `Pixelify Sans` (WOFF2) + System Sans** | Local `400`/`500` WOFF2 fonts (`assets/fonts/`, SIL OFL) — zero third-party font tracking |
-| **Client Interactivity** | **Progressive Vanilla JS** | Native `<dialog closedby="any">` lightbox (with pointer-bounds fallback), category/quarter filters, portrait sticker switcher, confetti burst, and drag-or-tap birthday flower |
+| **Client Interactivity** | **Progressive Vanilla JS** | Native `<dialog closedby="any">` lightbox (with pointer-bounds fallback), category/quarter filters, portrait sticker switcher, confetti burst, drag-or-tap birthday flower, and KV visit counter |
+| **Edge Analytics (KV)** | **Cloudflare Pages Functions + Workers KV** | `functions/api/visits.js` tracks unique visitors and page views without IP/cookie PII |
 | **Media & Artwork** | **EXIF-stripped WebP + Inline/Static SVGs** | Lightweight WebP baby photos (`< 100 KB` each, GPS/camera EXIF stripped) and custom paper-cut SVG keepsakes |
 | **Privacy & Security** | **Generated Headers & Robots Rules** | `<meta name="robots" content="noindex, nofollow">`, `robots.txt`, and Cloudflare `_headers` (`X-Robots-Tag`, `X-Frame-Options: DENY`, `nosniff`, `Referrer-Policy`, `Permissions-Policy`) |
 | **Hosting & CI** | **Cloudflare Workers Static Assets / Pages + GitHub Actions** | Global edge CDN delivery + automated `fmt`, `clippy`, `test`, and `build` checks on `dev` |
@@ -49,8 +50,11 @@ mishita/
 ├── assets/
 │   ├── fonts/                    # Self-hosted Pixelify Sans WOFF2 + SIL Open Font License
 │   ├── photos/                   # Optimized WebPs (month-01.webp, month-11.webp) & SVGs
-│   ├── app.js                    # Progressive-enhancement lightbox, filters, confetti & plant
+│   ├── app.js                    # Progressive-enhancement lightbox, filters, confetti, plant & stats
 │   └── styles.css                # Handmade studio pinboard theme & accessibility rules
+├── functions/
+│   └── api/
+│       └── visits.js             # Cloudflare Pages Function + KV visitor & page-view counter
 ├── src/
 │   ├── main.rs                   # CLI (`check` / `build`) + CWD-aware root path resolution
 │   ├── model.rs                  # Typed TOML schema + validation rules
@@ -118,6 +122,7 @@ npx -y cf deploy ./dist
    - `CLOUDFLARE_API_TOKEN` (Cloudflare API token with **Account → Cloudflare Pages → Edit**)
    - `CLOUDFLARE_ACCOUNT_ID`
 3. *(Optional)* Add repository variable `CLOUDFLARE_PAGES_PROJECT` if your Pages project name is not `mishita`.
+4. **KV Binding for Visitor & Page-View Counter:** In Cloudflare Dashboard → **Workers & Pages → `mishita` → Settings → Bindings**, bind your KV namespace (e.g., variable name `VISITS_KV`). `functions/api/visits.js` automatically detects `VISITS_KV` (or any bound KV namespace) and serves `/api/visits`.
 
 ---
 
